@@ -720,7 +720,8 @@ const showBoard = (mode, refit) => {
   $("board").querySelectorAll(".sortbar a").forEach(a => a.onclick = e => { e.preventDefault(); showBoard(a.dataset.sort, true); });
   const b2 = fastMode ? "" : board2HTML;
   $("board2").innerHTML = b2; $("board2").parentElement.style.display = b2 ? "" : "none";
-  if (refit) fitBoard(); };
+  if (refit) fitBoard();
+  if (refit && location.hash.startsWith("#@")) personal(CUR); };   // the redrawn board marks the linked person again
 showBoard(sortMode);
 $("also").innerHTML = (VALIDATED.length ? VALIDATED.map(({who, what, url}) =>
     `<div class="val"><b>✓</b> <span class="who">${esc(who)}</span><br><span class="what">${esc(what)}</span> <a href="${esc(url)}" target="_blank">source</a></div>`).join("") +
@@ -771,8 +772,16 @@ function personal(DATA) {
   $("runtoo").onclick = e => { e.preventDefault(); document.querySelector(".joinview").scrollIntoView({behavior: "smooth", block: "center"}); };
   fitBoard();
   const rows = [...document.querySelectorAll("[data-who]")].filter(e => e.dataset.who.toLowerCase() === lc);
+  // a row below the first 10 of a "Fastest time" list sits behind "Show all": open that list, as its link does, so
+  // the personal link works for everyone (2026-11-28); a person in both lists gets both rows marked
+  let opened = false;
+  for (const r of rows) { const l = r.closest(".fastlist");
+    if (l && !l.classList.contains("open") && r.classList.contains("more")) { l.classList.add("open"); l.querySelector(".fastmore")?.remove(); opened = true; } }
+  if (opened) fitBoard();
+  const board = rows.filter(e => e.closest("#board, #board2"));
+  (board.length ? board : rows).forEach(e => e.classList.add("me"));
   const row = rows.find(e => e.offsetParent !== null) || rows[0];
-  if (row) { row.classList.add("me"); setTimeout(() => row.scrollIntoView({behavior: "smooth", block: "center"}), 900); }
+  if (row) setTimeout(() => row.scrollIntoView({behavior: "smooth", block: "center"}), 900);
 }
 // Desktop (owner, 2026-11-23): the Leaderboard full width; under it Join in (left) and Building now (right) side by
 // side, ending level: the prompt box stretches to take up any spare room; Also checked independently below both.
