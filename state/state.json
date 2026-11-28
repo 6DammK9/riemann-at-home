@@ -1,0 +1,433 @@
+{
+ "prs": {
+  "1": {
+   "path": "submissions/titojankowski/fe4725a62d70089e.json",
+   "seen_sha": "2de2262230eec38cd543cb037231465babc83b3e",
+   "seen_at": "2026-11-26T00:21:08Z",
+   "accepted_sha": "2de2262230eec38cd543cb037231465babc83b3e",
+   "last_comment": null
+  },
+  "2": {
+   "path": "submissions/muellerdominikalexander-gif/3627979f33ed964d.json",
+   "seen_sha": "d1fdedb200ff43a66a1db8ba0c8db302307ba825",
+   "seen_at": "2026-11-26T17:55:43Z",
+   "accepted_sha": "d1fdedb200ff43a66a1db8ba0c8db302307ba825",
+   "last_comment": null
+  },
+  "6": {
+   "path": "submissions/luvchurchill/3d07a4cce07e1d91.json",
+   "seen_sha": "6713fb7239dd18c4aad2869c8c4fdfec865d2231",
+   "seen_at": "2026-11-22T06:16:49Z",
+   "accepted_sha": "6713fb7239dd18c4aad2869c8c4fdfec865d2231",
+   "last_comment": null
+  },
+  "9": {
+   "path": "submissions/jasonhansel/ce3b56ad90e92a5e.json",
+   "seen_sha": "795012368d38b6032dfd7f6ac5354dd5fc0aa536",
+   "seen_at": "2026-11-23T09:50:54Z",
+   "last_comment": null,
+   "accepted_sha": "795012368d38b6032dfd7f6ac5354dd5fc0aa536"
+  },
+  "10": {
+   "path": "submissions/framiere/0389b5177ba4ba89.json",
+   "seen_sha": "5e0eff6d52de218e7aba1eed721dca4ec09c0359",
+   "seen_at": "2026-11-27T14:59:29Z",
+   "accepted_sha": "5e0eff6d52de218e7aba1eed721dca4ec09c0359",
+   "last_comment": null
+  },
+  "11": {
+   "path": "submissions/Genbox/0ffe19f477b8322f.json",
+   "seen_sha": "eee103ed0afc9abf26db6b565504ae87337ac7a0",
+   "seen_at": "2026-11-27T23:50:38Z",
+   "accepted_sha": "eee103ed0afc9abf26db6b565504ae87337ac7a0",
+   "last_comment": null
+  },
+  "13": {
+   "path": "submissions/milhouse1337/b4e604bd6fb4fc81.json",
+   "seen_sha": "c58ef40aebffbfbfcade76901ce6dee217938664",
+   "seen_at": "2026-11-27T21:30:49Z",
+   "accepted_sha": "c58ef40aebffbfbfcade76901ce6dee217938664",
+   "last_comment": null
+  },
+  "16": {
+   "path": "submissions/tgragnato/df413341ab8f5ce9.json",
+   "seen_sha": "0eb7423b2ce2c995432bfd177d5852e518a9820b",
+   "seen_at": "2026-11-28T07:12:41Z",
+   "last_comment": null,
+   "accepted_sha": "0eb7423b2ce2c995432bfd177d5852e518a9820b"
+  },
+  "21": {
+   "path": "submissions/Aerlinger/f909ffdb49971e82.json",
+   "seen_sha": "c0a647b119eb16f1941d5cb2867e6d7645251a4f",
+   "seen_at": "2026-11-26T17:11:48Z",
+   "accepted_sha": "c0a647b119eb16f1941d5cb2867e6d7645251a4f",
+   "last_comment": null
+  },
+  "26": {
+   "path": "submissions/titojankowski/14d5b70da3f18828.json",
+   "seen_sha": "8112435cd35f8001f6a99f0f8a4f576408249ecf",
+   "seen_at": "2026-11-28T03:01:34Z",
+   "accepted_sha": "8112435cd35f8001f6a99f0f8a4f576408249ecf",
+   "last_comment": null
+  },
+  "27": {
+   "path": "submissions/VoX/21574adbd79aa67c.json",
+   "seen_sha": "e1370a8c22668ab81dc50762486039ff7764adce",
+   "seen_at": "2026-11-26T02:17:43Z",
+   "accepted_sha": "e1370a8c22668ab81dc50762486039ff7764adce",
+   "last_comment": null
+  },
+  "28": {
+   "path": "submissions/derek-blanchette/6c869475c0945432.json",
+   "seen_sha": "9b852873ad5e7329831ad2dbc314976401a90b4b",
+   "seen_at": "2026-11-27T19:40:22Z",
+   "accepted_sha": "9b852873ad5e7329831ad2dbc314976401a90b4b",
+   "last_comment": null
+  },
+  "30": {
+   "path": "submissions/talonius/1e5f8c0d1957ad1e.json",
+   "seen_sha": "93295d3f95a2a0452ee943c55dcad9a14f084176",
+   "seen_at": "2026-11-26T04:21:49Z",
+   "accepted_sha": "93295d3f95a2a0452ee943c55dcad9a14f084176",
+   "last_comment": null
+  },
+  "36": {
+   "path": "submissions/cardoso-neto/6f4ee6e6f339470c.json",
+   "seen_sha": "f85f7ff7022ca74cd096c0a8471bbdecbefc585e",
+   "seen_at": "2026-11-28T07:12:41Z",
+   "accepted_sha": "f85f7ff7022ca74cd096c0a8471bbdecbefc585e",
+   "last_comment": null
+  },
+  "38": {
+   "path": "submissions/ksdme/56aa2a9d41a617c0.json",
+   "seen_sha": "00130a6f8724a438b4a407c96678a0d4ca5c97ef",
+   "seen_at": "2026-11-26T18:54:14Z",
+   "accepted_sha": "00130a6f8724a438b4a407c96678a0d4ca5c97ef",
+   "last_comment": null
+  },
+  "42": {
+   "path": "submissions/muellerdominikalexander-gif/9ad2beac39ca4d74.json",
+   "seen_sha": "fbdcbc7a0528dc1fb8fb53590c7163b9148dc01c",
+   "seen_at": "2026-11-26T11:04:26Z",
+   "accepted_sha": "fbdcbc7a0528dc1fb8fb53590c7163b9148dc01c",
+   "last_comment": null
+  },
+  "44": {
+   "path": "submissions/tgragnato/b95886aac5553810.json",
+   "seen_sha": "6f7d0d0a3f4a537515da7d52489fa96da9b7dc38",
+   "seen_at": "2026-11-26T13:31:39Z",
+   "accepted_sha": "6f7d0d0a3f4a537515da7d52489fa96da9b7dc38",
+   "last_comment": null
+  },
+  "46": {
+   "path": "submissions/janfrode/09c5edbbfc6bc087.json",
+   "seen_sha": "6b1e36557cc7e57a06293f233269a73f8c4006e4",
+   "seen_at": "2026-11-26T14:15:28Z",
+   "accepted_sha": "6b1e36557cc7e57a06293f233269a73f8c4006e4",
+   "last_comment": null
+  },
+  "48": {
+   "path": "submissions/RealMonk/32f8c97d237f27b4.json",
+   "seen_sha": "9cd7205a866b78fa16d6a1b43b723deed7f611b7",
+   "seen_at": "2026-11-26T14:37:38Z",
+   "accepted_sha": "9cd7205a866b78fa16d6a1b43b723deed7f611b7",
+   "last_comment": null
+  },
+  "49": {
+   "path": "submissions/JustinAzoff/d65aad5c30b08fdf.json",
+   "seen_sha": "23b97c464f6e8435e8a3c97e9ce4c5bd72183953",
+   "seen_at": "2026-11-26T21:13:45Z",
+   "accepted_sha": "23b97c464f6e8435e8a3c97e9ce4c5bd72183953",
+   "last_comment": null
+  },
+  "50": {
+   "path": "submissions/JustinAzoff/1f0d2e03b12549da.json",
+   "seen_sha": "7bb5a2ac3251a35974cf7b7388b9d876ebd5ffa3",
+   "seen_at": "2026-11-27T05:31:12Z",
+   "accepted_sha": "7bb5a2ac3251a35974cf7b7388b9d876ebd5ffa3",
+   "last_comment": null
+  },
+  "52": {
+   "path": "submissions/IvanCherepov/9f95d5e961c56fe2.json",
+   "seen_sha": "e3b56920527b1a38600bd0764c90c771b78c4372",
+   "seen_at": "2026-11-26T20:22:26Z",
+   "accepted_sha": "e3b56920527b1a38600bd0764c90c771b78c4372",
+   "last_comment": null
+  },
+  "57": {
+   "path": "submissions/gero-stack/9f2d2c1000a0294c.json",
+   "seen_sha": "6e8a2b0920a1cbf5e0e048e811acee26dfbe11e6",
+   "seen_at": "2026-11-26T17:11:48Z",
+   "accepted_sha": "6e8a2b0920a1cbf5e0e048e811acee26dfbe11e6",
+   "last_comment": null
+  },
+  "59": {
+   "path": "submissions/nwinter/bc885a342fa5b32e.json",
+   "seen_sha": "f1ec0b7ef6fde1e93b26e591ed93bd62e66a8f7f",
+   "seen_at": "2026-11-26T18:03:04Z",
+   "accepted_sha": "f1ec0b7ef6fde1e93b26e591ed93bd62e66a8f7f",
+   "last_comment": null
+  },
+  "60": {
+   "path": "submissions/nwinter/556ec6cc63354663.json",
+   "seen_sha": "086e0e5e00981782888a37532fb3fbad1e346dfc",
+   "seen_at": "2026-11-28T07:05:15Z",
+   "accepted_sha": "086e0e5e00981782888a37532fb3fbad1e346dfc",
+   "last_comment": null
+  },
+  "61": {
+   "path": "submissions/alexkowalenko/2ecf7885be9c873b.json",
+   "seen_sha": "377cd9a15bbd695cb9e12b20c5d1482b1e5cd364",
+   "seen_at": "2026-11-28T07:12:41Z",
+   "accepted_sha": "377cd9a15bbd695cb9e12b20c5d1482b1e5cd364",
+   "last_comment": null
+  },
+  "62": {
+   "path": "submissions/yum-food/51744792c9a61e9f.json",
+   "seen_sha": "a9e196ffe4048726de2f60793e4c8a737f468097",
+   "seen_at": "2026-11-26T21:35:42Z",
+   "accepted_sha": "a9e196ffe4048726de2f60793e4c8a737f468097",
+   "last_comment": null
+  },
+  "63": {
+   "path": "submissions/dictoon/7031473c9a07a29f.json",
+   "seen_sha": "08489ababb9a44b6500311354542d77b5292e412",
+   "seen_at": "2026-11-26T22:26:54Z",
+   "accepted_sha": "08489ababb9a44b6500311354542d77b5292e412",
+   "last_comment": null
+  },
+  "64": {
+   "path": "submissions/nuwanprabhath/60a8cac6eb20dfa5.json",
+   "seen_sha": "42182292a26ee451c262dc9a7062a9c45ecd6ffb",
+   "seen_at": "2026-11-28T07:12:41Z",
+   "accepted_sha": "42182292a26ee451c262dc9a7062a9c45ecd6ffb",
+   "last_comment": null
+  },
+  "65": {
+   "path": "submissions/dictoon/34d4842da545f5bd.json",
+   "seen_sha": "2f0fdb7f72bf8e588e00f9a633d433866ee858ee",
+   "seen_at": "2026-11-28T07:12:41Z",
+   "accepted_sha": "2f0fdb7f72bf8e588e00f9a633d433866ee858ee",
+   "last_comment": null
+  },
+  "66": {
+   "path": "submissions/bendian64/41104e9f59551816.json",
+   "seen_sha": "d0da665eacb5a550659da94fbf8b138dc3571b5c",
+   "seen_at": "2026-11-27T18:26:34Z",
+   "accepted_sha": "d0da665eacb5a550659da94fbf8b138dc3571b5c",
+   "last_comment": null
+  },
+  "67": {
+   "path": "submissions/bendian64/2ea81f324fd14628.json",
+   "seen_sha": "ad659137b747f14de517e7cebe22365e9282f81b",
+   "seen_at": "2026-11-27T14:15:15Z",
+   "accepted_sha": "ad659137b747f14de517e7cebe22365e9282f81b",
+   "last_comment": null
+  },
+  "70": {
+   "path": "submissions/Xuarig/3853b28add9d28f3.json",
+   "seen_sha": "0ec5518f8f92487ca0878255ac0f7e6f5e167ca0",
+   "seen_at": "2026-11-27T05:31:12Z",
+   "accepted_sha": "0ec5518f8f92487ca0878255ac0f7e6f5e167ca0",
+   "last_comment": null
+  },
+  "71": {
+   "path": "submissions/NicolasDiaz-WahlMath/fdf5d097bb7438d5.json",
+   "seen_sha": "add93c01efced54c086bd97b201e907bdeb2ba62",
+   "seen_at": "2026-11-28T06:50:30Z",
+   "accepted_sha": "add93c01efced54c086bd97b201e907bdeb2ba62",
+   "last_comment": null
+  },
+  "73": {
+   "path": "submissions/stephen-frost/b1793286a273a361.json",
+   "seen_sha": "680227473e802a9b81860ee6600f90b5d83628a0",
+   "seen_at": "2026-11-28T06:50:30Z",
+   "accepted_sha": "680227473e802a9b81860ee6600f90b5d83628a0",
+   "last_comment": null
+  },
+  "74": {
+   "path": "submissions/mazne/2dbafe54d0c17d36.json",
+   "seen_sha": "45ba6ecda68c6ba502a7c9ae4c1945bce0aeb7a1",
+   "seen_at": "2026-11-27T06:52:18Z",
+   "accepted_sha": "45ba6ecda68c6ba502a7c9ae4c1945bce0aeb7a1",
+   "last_comment": null
+  },
+  "77": {
+   "path": "submissions/bhaskarb/cb46a6d970f8572f.json",
+   "seen_sha": "6b2ab30f3e15c4166e59193b4d821eba6f4b86fd",
+   "seen_at": "2026-11-27T22:07:30Z",
+   "accepted_sha": "6b2ab30f3e15c4166e59193b4d821eba6f4b86fd",
+   "last_comment": null
+  },
+  "78": {
+   "path": "submissions/IbnouT/af05a86e40a1c70b.json",
+   "seen_sha": "03f2edd2ec26c28ff13fd45ad80b67ad43f5d2b0",
+   "seen_at": "2026-11-27T07:29:10Z",
+   "accepted_sha": "03f2edd2ec26c28ff13fd45ad80b67ad43f5d2b0",
+   "last_comment": null
+  },
+  "80": {
+   "path": "submissions/sergey9295/2e5bc08c0e5ddcbf.json",
+   "seen_sha": "5cd7e51037df32e081a9fc8eba57ebcb6ba63913",
+   "seen_at": "2026-11-27T10:04:22Z",
+   "accepted_sha": "5cd7e51037df32e081a9fc8eba57ebcb6ba63913",
+   "last_comment": null
+  },
+  "81": {
+   "path": "submissions/carl-aza/a271dfd57bc6f78d.json",
+   "seen_sha": "a9ffe117cc01566a1d0047a1bc82f20a7fc27dea",
+   "seen_at": "2026-11-28T07:12:41Z",
+   "accepted_sha": "a9ffe117cc01566a1d0047a1bc82f20a7fc27dea",
+   "last_comment": null
+  },
+  "83": {
+   "path": "submissions/Akelodaima/5125b77cca9ce0ee.json",
+   "seen_sha": "f0ffcd62d776eef873f8e370af97cca98952f3d9",
+   "seen_at": "2026-11-28T07:05:15Z",
+   "accepted_sha": "f0ffcd62d776eef873f8e370af97cca98952f3d9",
+   "last_comment": null
+  },
+  "84": {
+   "path": "submissions/DenysPiven/a209c3f37857ff91.json",
+   "seen_sha": "f0ae23d34298b0b429e46aa57d4e40e9926307ee",
+   "seen_at": "2026-11-27T10:33:44Z",
+   "accepted_sha": "f0ae23d34298b0b429e46aa57d4e40e9926307ee",
+   "last_comment": null
+  },
+  "85": {
+   "path": "submissions/kazwoot-lang/994c7f28fea6cc5f.json",
+   "seen_sha": "07ba7df62e66cf17a4e743627899fce699936f92",
+   "seen_at": "2026-11-27T14:00:36Z",
+   "accepted_sha": "07ba7df62e66cf17a4e743627899fce699936f92",
+   "last_comment": null
+  },
+  "87": {
+   "path": "submissions/DenysPiven/4bef5e570386d8f4.json",
+   "seen_sha": "e0def35a12660b5be15ab0b5811d1a787c9c8b0e",
+   "seen_at": "2026-11-28T07:12:41Z",
+   "accepted_sha": "e0def35a12660b5be15ab0b5811d1a787c9c8b0e",
+   "last_comment": null
+  },
+  "89": {
+   "path": "submissions/masoud-al/ec9f0a56a2e6c588.json",
+   "seen_sha": "f5ed9dc1164830396889e827c05aa483225868a3",
+   "seen_at": "2026-11-28T07:05:15Z",
+   "accepted_sha": "f5ed9dc1164830396889e827c05aa483225868a3",
+   "last_comment": null
+  },
+  "95": {
+   "path": "submissions/karimbacchus/f158ff20e622391b.json",
+   "seen_sha": "cd7e5738850616c35ced20701099e9ab025d5370",
+   "seen_at": "2026-11-27T16:13:15Z",
+   "accepted_sha": "cd7e5738850616c35ced20701099e9ab025d5370",
+   "last_comment": null
+  },
+  "96": {
+   "path": "submissions/alvarezjuan/d9b4a5ace2cd9bce.json",
+   "seen_sha": "3544955da72b1cf5b629361399141bc964022d00",
+   "seen_at": "2026-11-27T17:56:59Z",
+   "accepted_sha": "3544955da72b1cf5b629361399141bc964022d00",
+   "last_comment": null
+  },
+  "98": {
+   "path": "submissions/lachenmann/ec13bad985386032.json",
+   "seen_sha": "c1fa70b53ee6c214c37f8cf07e2818dd69117361",
+   "seen_at": "2026-11-28T07:12:41Z",
+   "accepted_sha": "c1fa70b53ee6c214c37f8cf07e2818dd69117361",
+   "last_comment": null
+  },
+  "99": {
+   "path": "submissions/alvarezjuan/56f54b94b713e498.json",
+   "seen_sha": "b1e100816dc010c431f9fdb0d7fda7a93764ffab",
+   "seen_at": "2026-11-28T07:12:41Z",
+   "accepted_sha": "b1e100816dc010c431f9fdb0d7fda7a93764ffab",
+   "last_comment": null
+  },
+  "101": {
+   "path": "submissions/oliverweissl/2e0e513a183eb66b.json",
+   "seen_sha": "82f9e3ca4027fce722cd5a00823d019ea1c4c6db",
+   "seen_at": "2026-11-28T05:58:52Z",
+   "accepted_sha": "82f9e3ca4027fce722cd5a00823d019ea1c4c6db",
+   "last_comment": null
+  },
+  "103": {
+   "path": "submissions/rcland12/439da37d869a4449.json",
+   "seen_sha": "462d73f692bc26468a17e17e3e8fb237a6f69c28",
+   "seen_at": "2026-11-28T07:12:41Z",
+   "accepted_sha": "462d73f692bc26468a17e17e3e8fb237a6f69c28",
+   "last_comment": null
+  },
+  "104": {
+   "path": "submissions/Banguswangus/1dd039fcd9959c07.json",
+   "seen_sha": "dafbaed9ebe5b8da4399bcf84f83b8af004018a1",
+   "seen_at": "2026-11-27T21:52:53Z",
+   "accepted_sha": "dafbaed9ebe5b8da4399bcf84f83b8af004018a1",
+   "last_comment": null
+  },
+  "105": {
+   "path": "submissions/BenediktO/87d4a1ca7a5618b7.json",
+   "seen_sha": "0f25cfd18f7a4bffb02d61eebf156c5b710316d6",
+   "seen_at": "2026-11-27T22:07:30Z",
+   "accepted_sha": "0f25cfd18f7a4bffb02d61eebf156c5b710316d6",
+   "last_comment": null
+  },
+  "106": {
+   "path": "submissions/Genbox/3186ae7f5a6325fb.json",
+   "seen_sha": "c6f3c1ee97afa57dc8a702d791200dcb3652e6dd",
+   "seen_at": "2026-11-27T22:51:48Z",
+   "accepted_sha": "c6f3c1ee97afa57dc8a702d791200dcb3652e6dd",
+   "last_comment": null
+  },
+  "107": {
+   "path": "submissions/beammeupscottyyy/fff80893815ec494.json",
+   "seen_sha": "b878a31e78b885c362f14f8fc768a0a624d58425",
+   "seen_at": "2026-11-28T07:05:15Z",
+   "accepted_sha": "b878a31e78b885c362f14f8fc768a0a624d58425",
+   "last_comment": null
+  },
+  "108": {
+   "path": "submissions/Palmer-LOL/2321cff891e3c573.json",
+   "seen_sha": "01a0ad2e9b9752d1d840faabaf6325972e27162b",
+   "seen_at": "2026-11-28T05:51:32Z",
+   "accepted_sha": "01a0ad2e9b9752d1d840faabaf6325972e27162b",
+   "last_comment": null
+  },
+  "110": {
+   "path": "submissions/brothberg/e5904668a1d5cffb.json",
+   "seen_sha": "166a6e4e118b7222177cea6e83607ad3af97f1e7",
+   "seen_at": "2026-11-28T03:45:52Z",
+   "accepted_sha": "166a6e4e118b7222177cea6e83607ad3af97f1e7",
+   "last_comment": null
+  },
+  "111": {
+   "path": "submissions/xangma/63a7f3fecf666aea.json",
+   "seen_sha": "9883605953d59c157ca800202674b6476aa22016",
+   "seen_at": "2026-11-28T03:08:51Z",
+   "accepted_sha": "9883605953d59c157ca800202674b6476aa22016",
+   "last_comment": null
+  },
+  "113": {
+   "path": "submissions/eavendano/863c2c36c0c3eed3.json",
+   "seen_sha": "303329db04bdd5bfa383f81389e8bedbd713e830",
+   "seen_at": "2026-11-28T05:14:48Z",
+   "accepted_sha": "303329db04bdd5bfa383f81389e8bedbd713e830",
+   "last_comment": null
+  },
+  "114": {
+   "path": "submissions/LightningStorm0/9a2408127f0eeb02.json",
+   "seen_sha": "feaa49c41a3f3fa857407f316a1f1dc3975347ee",
+   "seen_at": "2026-11-28T04:59:55Z",
+   "accepted_sha": "feaa49c41a3f3fa857407f316a1f1dc3975347ee",
+   "last_comment": null
+  },
+  "115": {
+   "path": "submissions/LightningStorm0/8858992d746aaa9a.json",
+   "seen_sha": "90f86dcd79e9c42d5616111bad87a7e020a50a57",
+   "seen_at": "2026-11-28T07:05:15Z",
+   "accepted_sha": "90f86dcd79e9c42d5616111bad87a7e020a50a57",
+   "last_comment": null
+  }
+ },
+ "last_publish": "2026-11-28T07:05:15Z",
+ "published_hash": "006892f2b7fa5d55248a7866c902d336a096a8e2502677d9e44d8bb596917360"
+}

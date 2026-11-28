@@ -1,0 +1,25 @@
+{
+  "format": "rah/build/1",
+  "tool": "riemann-at-home 1.1.0",
+  "proof": "300k",
+  "source_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "build_folder": "/Users/Shared/riemann-at-home/grh",
+  "build_id": "fff80893815ec494",
+  "machine": {
+    "os": "Darwin 23.1.0",
+    "arch": "arm64",
+    "cpu": "Apple M3 Pro",
+    "cores": 12
+  },
+  "started": "2026-11-27T23:49:55Z",
+  "recorded": "2026-11-28T05:12:14Z",
+  "busy_seconds": 19339,
+  "modules_compiled": 264,
+  "bitmap_b64": "H4sIAAAAAAAC/1NvsGUwefD1v+/zncwNP/79v++9RyGF8SX37Tg1A4aGP3///9///3f5x9krowVSG77zy7xgM2NgcODgYGbyZ2AQOMLIwQACrAwMLGAGg9MDBoYEBicOEMnAcOC/A5BkAQBnx5n9ZQAAAA==",
+  "olean_digest": "56fe797217548ca8512fe853698138e814aba31f12951a73b51966752ddba638",
+  "whole_proof": false,
+  "axioms": null,
+  "final": false
+}

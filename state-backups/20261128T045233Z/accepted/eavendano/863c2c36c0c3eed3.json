@@ -1,0 +1,26 @@
+{
+  "format": "rah/build/1",
+  "tool": "riemann-at-home 1.1.0",
+  "proof": "300k",
+  "source_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "build_folder": "/opt/riemann-at-home/grh",
+  "build_id": "863c2c36c0c3eed3",
+  "machine": {
+    "os": "Linux 5.15.167.4-microsoft-standard-WSL2",
+    "arch": "x86_64",
+    "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
+    "cores": 32
+  },
+  "started": "2026-11-28T03:59:04Z",
+  "recorded": "2026-11-28T04:49:55Z",
+  "busy_seconds": 3051,
+  "modules_compiled": 528,
+  "bitmap_b64": "H4sIAAAAAAACA/v//f/9/2/+A8FvMAKCf0B8/////JIPp/78/Q8F+8HC//++//f/h6vDi//8684/r4n8f5KjQcTh8OJaBgYWBjA49PDz74/1l05kvEhpWcJy4L8DE1AKAMF1Z9NlAAAA",
+  "olean_digest": "07df1a9473c35ae5b0985d9069a6d2b8f7a83db06c51ed7439db49efffebb03d",
+  "whole_proof": false,
+  "axioms": null,
+  "final": false,
+  "display_name": "Emanuel Avendano G - CR"
+}
