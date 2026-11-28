@@ -8,7 +8,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Code and instructions: https://github.com/riemann-at-home/riemann-at-home
 - Discuss on Hacker News: https://news.ycombinator.com/item?id=50594006
 - Raw data: https://riemann-at-home.github.io/riemann-at-home/data.json (format: CONTRACT.md in the repository)
-- Updated: 2026-11-28T22:04:18Z
+- Updated: 2026-11-28T22:19:01Z
 
 ## Totals
 
@@ -35,14 +35,14 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 11. Genbox (github.com/Genbox): 17M: all 175,187 modules in 88.1 h; 300K: all 803 modules in 0.3 h, 12th Gen Intel(R) Core(TM) i7-12700K, export reproduced, signed the joint statement
 12. talonius (github.com/talonius): 17M: all 175,187 modules in 18.7 h; 300K: all 803 modules in 0.2 h, AMD Ryzen 9 9950X3D 16-Core Processor, export reproduced, signed the joint statement
 13. Ayake: 17M: all 175,187 modules in 18.2 h; 300K: all 803 modules in 0.6 h, AMD EPYC 7402 24-Core Processor, export reproduced, signed the joint statement
-14. titojankowski (github.com/titojankowski): 17M: all 175,187 modules in 64.3 h; 300K: all 803 modules in 0.2 h, Apple M5 Max, exporting now
-15. dominik-alexander-mueller (github.com/dominik-alexander-mueller): 17M: all 175,187 modules in 94.6 h; 300K: all 803 modules in 1.5 h, Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz, exporting now
-16. dhoeppne (github.com/dhoeppne): 17M: all 175,187 modules in 14.1 h; 300K: all 803 modules in 0.3 h, Intel(R) Xeon(R) Gold 6240 CPU @ 2.60GHz
-17. nuwanprabhath (github.com/nuwanprabhath): 17M: all 175,187 modules in 17.6 h; 300K: all 803 modules in 2.2 h, Intel(R) Core(TM) Ultra 9 285K, exporting now
-18. cardoso-neto (github.com/cardoso-neto): 17M: all 175,187 modules in 33.6 h; 300K: all 803 modules in 0.5 h, AMD Ryzen 7 7700X 8-Core Processor
-19. masoud-al (github.com/masoud-al): 17M: all 175,187 modules in 17.5 h; 300K: all 803 modules in 0.2 h, AMD Ryzen 9 7900X3D 12-Core Processor
-20. oliverweissl (github.com/oliverweissl): 17M: all 175,187 modules in 10.7 h; 300K: all 803 modules in 0.2 h, AMD EPYC 9354P 32-Core Processor
-21. nwinter (github.com/nwinter): 17M: all 175,187 modules in 40.0 h; 300K: all 803 modules in 0.4 h, Apple M5 Ultra, exporting now
+14. nwinter (github.com/nwinter): 17M: all 175,187 modules in 40.0 h; 300K: all 803 modules in 0.4 h, Apple M5 Ultra, export reproduced, signed the joint statement
+15. titojankowski (github.com/titojankowski): 17M: all 175,187 modules in 64.3 h; 300K: all 803 modules in 0.2 h, Apple M5 Max, exporting now
+16. dominik-alexander-mueller (github.com/dominik-alexander-mueller): 17M: all 175,187 modules in 94.6 h; 300K: all 803 modules in 1.5 h, Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz, exporting now
+17. dhoeppne (github.com/dhoeppne): 17M: all 175,187 modules in 14.1 h; 300K: all 803 modules in 0.3 h, Intel(R) Xeon(R) Gold 6240 CPU @ 2.60GHz
+18. nuwanprabhath (github.com/nuwanprabhath): 17M: all 175,187 modules in 17.6 h; 300K: all 803 modules in 2.2 h, Intel(R) Core(TM) Ultra 9 285K, exporting now
+19. cardoso-neto (github.com/cardoso-neto): 17M: all 175,187 modules in 33.6 h; 300K: all 803 modules in 0.5 h, AMD Ryzen 7 7700X 8-Core Processor
+20. masoud-al (github.com/masoud-al): 17M: all 175,187 modules in 17.5 h; 300K: all 803 modules in 0.2 h, AMD Ryzen 9 7900X3D 12-Core Processor
+21. oliverweissl (github.com/oliverweissl): 17M: all 175,187 modules in 10.7 h; 300K: all 803 modules in 0.2 h, AMD EPYC 9354P 32-Core Processor
 
 ### 17M proof built
 
@@ -96,22 +96,22 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 
 - Nico: 788 of 803 300K modules (98.1%), Apple M5
 - bha: 614 of 803 300K modules (76.5%), 11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz
-- 6DammK9 (github.com/6DammK9): 131,638 of 175,187 17M modules (75.1%), Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz
-- JustinAzoff (github.com/JustinAzoff): 118,454 of 175,187 17M modules (67.6%), Oxide Virtual Turin-like Processor
+- 6DammK9 (github.com/6DammK9): 133,092 of 175,187 17M modules (76.0%), Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz
+- JustinAzoff (github.com/JustinAzoff): 124,184 of 175,187 17M modules (70.9%), Oxide Virtual Turin-like Processor
 - Stephen Frost: 109,376 of 175,187 17M modules (62.4%), AMD Ryzen AI 7 350 w/ Radeon 860M
-- tgragnato (github.com/tgragnato): 107,392 of 175,187 17M modules (61.3%), Intel(R) Celeron(R) J6413 @ 1.80GHz
-- DenysPiven (github.com/DenysPiven): 107,151 of 175,187 17M modules (61.2%), Apple M4 Pro
-- alvarezjuan (github.com/alvarezjuan): 96,841 of 175,187 17M modules (55.3%), 13th Gen Intel(R) Core(TM) i9-13900H
+- tgragnato (github.com/tgragnato): 107,662 of 175,187 17M modules (61.5%), Intel(R) Celeron(R) J6413 @ 1.80GHz
+- DenysPiven (github.com/DenysPiven): 107,650 of 175,187 17M modules (61.4%), Apple M4 Pro
+- alvarezjuan (github.com/alvarezjuan): 97,573 of 175,187 17M modules (55.7%), 13th Gen Intel(R) Core(TM) i9-13900H
 - Francois Beaune: 64,974 of 175,187 17M modules (37.1%), AMD Ryzen Threadripper 3970X 32-Core Processor
 - rcland12 (github.com/rcland12): 64,772 of 175,187 17M modules (37.0%), AMD EPYC 7742 64-Core Processor
-- rogeressig: 62,377 of 175,187 17M modules (35.6%), Apple M4 Pro
+- rogeressig: 63,165 of 175,187 17M modules (36.1%), Apple M4 Pro
 - Warren Jennings: 54,272 of 175,187 17M modules (31.0%), Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
-- jimjones: 50,137 of 175,187 17M modules (28.6%), Apple M2 Pro
-- Akelodaima (github.com/Akelodaima): 34,572 of 175,187 17M modules (19.7%), Intel(R) Core(TM) Ultra 7 258V
+- jimjones: 50,201 of 175,187 17M modules (28.7%), Apple M2 Pro
+- Akelodaima (github.com/Akelodaima): 35,468 of 175,187 17M modules (20.2%), Intel(R) Core(TM) Ultra 7 258V
 - brothberg (github.com/brothberg): 116 of 803 300K modules (14.4%), Apple M1
 - framiere (github.com/framiere): 21,921 of 175,187 17M modules (12.5%), Apple M4 Pro
 - Carl Aza: 33 of 803 300K modules (4.1%), Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz
-- beammeupscottyyy (github.com/beammeupscottyyy): 6,973 of 175,187 17M modules (4.0%), Apple M3 Pro
+- beammeupscottyyy (github.com/beammeupscottyyy): 7,091 of 175,187 17M modules (4.0%), Apple M3 Pro
 - Scottl4-lab (github.com/Scottl4-lab): 18 of 803 300K modules (2.2%), Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz
 - Aerlinger (github.com/Aerlinger): 3,793 of 175,187 17M modules (2.2%), Apple M5 Pro
 - sergey9295 (github.com/sergey9295): 441 of 175,187 17M modules (0.3%), AMD Ryzen 5 5600X 6-Core Processor
@@ -191,7 +191,7 @@ Signatures so far: 62, in the order they first finished.
 - nuwanprabhath (first finished 2026-11-26, added from their build record): 17M BUILT, 300K BUILT
 - dhoeppne (first finished 2026-11-26, added from their build record): 17M BUILT, 300K BUILT
 - gero-stack (first finished 2026-11-26, added from their build record): 300K BUILT
-- nwinter (first finished 2026-11-26, added from their build record): 17M BUILT, 300K BUILT
+- nwinter (signed 2026-11-28): 17M BUILT, 300K BUILT, EXPORT REPRODUCED
 - ksdme (first finished 2026-11-26, added from their build record): 300K BUILT
 - Connell McGinley (first finished 2026-11-26, added from their build record): 300K BUILT
 - ic (first finished 2026-11-26, added from their build record): 300K BUILT
