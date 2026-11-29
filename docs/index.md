@@ -8,7 +8,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Code and instructions: https://github.com/riemann-at-home/riemann-at-home
 - Discuss on Hacker News: https://news.ycombinator.com/item?id=50594006
 - Raw data: https://riemann-at-home.github.io/riemann-at-home/data.json (format: CONTRACT.md in the repository)
-- Updated: 2026-11-29T18:03:53Z
+- Updated: 2026-11-29T18:18:38Z
 
 ## Totals
 
@@ -97,24 +97,24 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 ### Building now
 
 - 6DammK9 (github.com/6DammK9): 175,187 of 175,187 17M modules (100.0%), Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz
-- Stephen Frost: 152,555 of 175,187 17M modules (87.1%), AMD Ryzen AI 7 350 w/ Radeon 860M
-- rogeressig: 149,399 of 175,187 17M modules (85.3%), Apple M4 Pro
-- alvarezjuan (github.com/alvarezjuan): 147,291 of 175,187 17M modules (84.1%), 13th Gen Intel(R) Core(TM) i9-13900H
-- DenysPiven (github.com/DenysPiven): 143,175 of 175,187 17M modules (81.7%), Apple M4 Pro
+- Stephen Frost: 153,259 of 175,187 17M modules (87.5%), AMD Ryzen AI 7 350 w/ Radeon 860M
+- rogeressig: 150,709 of 175,187 17M modules (86.0%), Apple M4 Pro
+- alvarezjuan (github.com/alvarezjuan): 147,334 of 175,187 17M modules (84.1%), 13th Gen Intel(R) Core(TM) i9-13900H
+- DenysPiven (github.com/DenysPiven): 143,266 of 175,187 17M modules (81.8%), Apple M4 Pro
+- Francois Beaune: 134,321 of 175,187 17M modules (76.7%), AMD Ryzen Threadripper 3970X 32-Core Processor
 - bha: 614 of 803 300K modules (76.5%), 11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz
-- Francois Beaune: 131,546 of 175,187 17M modules (75.1%), AMD Ryzen Threadripper 3970X 32-Core Processor
-- tgragnato (github.com/tgragnato): 118,465 of 175,187 17M modules (67.6%), Intel(R) Celeron(R) J6413 @ 1.80GHz
-- rcland12 (github.com/rcland12): 103,934 of 175,187 17M modules (59.3%), AMD EPYC 7742 64-Core Processor
+- tgragnato (github.com/tgragnato): 118,615 of 175,187 17M modules (67.7%), Intel(R) Celeron(R) J6413 @ 1.80GHz
+- rcland12 (github.com/rcland12): 105,804 of 175,187 17M modules (60.4%), AMD EPYC 7742 64-Core Processor
 - Akelodaima (github.com/Akelodaima): 65,873 of 175,187 17M modules (37.6%), Intel(R) Core(TM) Ultra 7 258V
 - Warren Jennings: 54,272 of 175,187 17M modules (31.0%), Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
-- jimjones: 52,105 of 175,187 17M modules (29.7%), Apple M2 Pro
+- jimjones: 52,131 of 175,187 17M modules (29.8%), Apple M2 Pro
 - brothberg (github.com/brothberg): 116 of 803 300K modules (14.4%), Apple M1
 - framiere (github.com/framiere): 21,921 of 175,187 17M modules (12.5%), Apple M4 Pro
 - beammeupscottyyy: 18,636 of 175,187 17M modules (10.6%), Apple M3 Pro
 - Scottl4-lab (github.com/Scottl4-lab): 56 of 803 300K modules (7.0%), Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz
 - beammeupscottyyy: 44 of 803 300K modules (5.5%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
 - Carl Aza: 33 of 803 300K modules (4.1%), Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz
-- beammeupscottyyy: 6,719 of 175,187 17M modules (3.8%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
+- beammeupscottyyy: 6,986 of 175,187 17M modules (4.0%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
 - Aerlinger (github.com/Aerlinger): 3,793 of 175,187 17M modules (2.2%), Apple M5 Pro
 - sergey9295 (github.com/sergey9295): 441 of 175,187 17M modules (0.3%), AMD Ryzen 5 5600X 6-Core Processor
 - luvchurchill (github.com/luvchurchill): 1 of 175,187 17M modules (0.0%), Intel(R) Core(TM) i5-9400F CPU @ 2.90GHz
