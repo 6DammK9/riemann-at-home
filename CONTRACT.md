@@ -229,7 +229,8 @@ Mathlib's RiemannHypothesis; proved theorem is exactly that statement) are their
 - data.json: leaderboard rows and running entries get `"export"`: the same numbers plus `"total"` (reference bytes)
   and, once done, `"matches"`, which the bot decides from `export_sha256` (Level 2), never from the record.
   A whole-proof build whose export is in progress is listed in `running`.
-- Known tools: "riemann-at-home 1.0.0", "riemann-at-home 1.1.0", "riemann-at-home 1.2.0" (see "Tool 1.2.0").
+- Known tools: "riemann-at-home 1.0.0", "riemann-at-home 1.1.0", "riemann-at-home 1.2.0" (see "Tool 1.2.0"),
+  "riemann-at-home 1.3.0" (see "Tool 1.3.0").
 
 ## Tool 1.2.0 (2026-11-28)
 
@@ -241,6 +242,20 @@ Mathlib's RiemannHypothesis; proved theorem is exactly that statement) are their
   Both are optional, 17M and 300K alike, and refused without `export_sha256`. Older records without them are fine.
 - The tool and the bot accept records from any known tool, so a saved 1.1.0 record can still be submitted after
   `update`.
+
+## Tool 1.3.0 (2026-11-29)
+
+- A run from scratch on the same computer after a finished build is a new build: when this computer's current build
+  is whole (a whole record of it is on the computer) or its final record was sent, and the build folder no longer has
+  every module compiled, `build` gives the computer a fresh `build_id` before starting. The new build opens its own
+  pull request, its busy time starts at zero (the old build's logs move to `past-builds/<old id>/`), and the
+  earlier build keeps its records and time. Before 1.3.0 the computer kept one `build_id` forever, so a re-run was
+  refused ("bitmap shrank") until it had every module again and its busy time was added to the old build's.
+- `build --new-build` asks for a new build on purpose. It refuses when every module is still compiled (nothing to
+  rebuild or time) and when the current build is unfinished with modules already compiled (resume that one instead).
+- An unfinished build never gets a new id, so resuming never splits one run in two.
+- Nothing changes in the record format or in the bot's checks: "Fastest build per person" already ranks each
+  person's fastest whole build, from any computer or build.
 
 ## Fastest build per person (2026-11-29)
 

@@ -22,7 +22,7 @@ import secrets, unicodedata, shutil, signal, socket, subprocess, sys, tarfile, t
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 TOOL = f"riemann-at-home {VERSION}"
 # a saved record from an older 1.x tool can still be submitted (ops #64, 2026-11-28); the bot knows the same list
 KNOWN_TOOLS = ("riemann-at-home 1.0.0", "riemann-at-home 1.1.0", TOOL)
@@ -1243,6 +1243,69 @@ def stored_mode(ctx: Ctx) -> str:
     return m if m in ("gentle", "full") else "gentle"
 
 
+def finished_build(ctx: Ctx) -> bool:
+    """This computer's current build is done: a whole record of it is here, or its final record was sent."""
+    bid = ctx.build_id(create=False)
+    if not bid:
+        return False
+    st = ctx.conf().get("pr") or {}
+    if st.get("build_id") == bid and st.get("final_sent"):
+        return True
+    for p in sorted(ctx.records.glob("*.json"), reverse=True):
+        try:
+            r = json.loads(p.read_text())
+        except (OSError, ValueError):
+            continue
+        if r.get("build_id") == bid and r.get("whole_proof"):
+            return True
+    return False
+
+
+def start_new_build(ctx: Ctx) -> tuple:
+    """A fresh build_id for this computer; the old build's logs move to past-builds/<id>/ so the new build's busy time
+    starts at zero. -> (old id, new id)."""
+    old = ctx.build_id(create=False)
+    mode = stored_mode(ctx)
+    if ctx.logs.exists() and old:
+        dest = ctx.home / "past-builds" / old
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(ctx.logs), str(dest / "logs" if dest.exists() else dest))
+    ctx.logs.mkdir(parents=True, exist_ok=True)
+    ctx.mode_file.write_text(mode)
+    ctx.build_id_file.unlink(missing_ok=True)
+    new = ctx.build_id()
+    past = [b for b in (ctx.conf().get("past_builds") or []) if isinstance(b, dict)]
+    if old:
+        past.append({"build_id": old, "until": iso(time.time())})
+    ctx.set_conf(past_builds=past, started={})
+    return old, new
+
+
+def maybe_new_build(ctx: Ctx, a):
+    """A run from scratch after a finished build is a new build (owner, 2026-11-29: "the site should show your best
+    run time"). Before tool 1.3.0 the computer kept one build_id forever: a re-run was refused ("bitmap shrank")
+    until it had every module again, its busy time was added to the old build's, and after `finish` nothing was sent.
+    Never on an unfinished build: resuming must not split one run in two. `build --new-build` asks for it on purpose."""
+    on_purpose = bool(getattr(a, "new_build", False))
+    mods = all_modules(ctx.folder) if (ctx.folder / "src").is_dir() else []
+    done = len(compiled_modules(ctx.lib) & set(mods)) if mods else 0
+    everything = bool(mods) and done >= len(mods)
+    finished = finished_build(ctx)
+    if on_purpose:
+        if everything:
+            raise Fail(f"every module is already compiled, so a new build would have nothing to rebuild or time. "
+                       f"To time a run from scratch, move {ctx.lib.parent.parent} aside first, then run this again.")
+        if done and not finished:
+            raise Fail(f"build {ctx.build_id(create=False)} isn't finished and {done:,} modules are already compiled "
+                       "for it; resume it (riemann-at-home build), or clear the compiled files before a new build.")
+    elif not (finished and not everything):
+        return None
+    old, new = start_new_build(ctx)
+    print(f"starting a new build: {new}" + (f"; your earlier build {old} keeps its time" if old else "")
+          + ". It gets its own pull request, and the leaderboard ranks your fastest build.")
+    return new
+
+
 def cmd_build(ctx: Ctx, a):
     mode = "full" if a.full else "gentle" if a.gentle else stored_mode(ctx)
     ctx.logs.mkdir(parents=True, exist_ok=True)
@@ -1268,6 +1331,7 @@ def cmd_build(ctx: Ctx, a):
         else:
             print(f"build already running (pid {sup}), {mode}")
         return 0
+    maybe_new_build(ctx, a)                   # a run from scratch after a finished build is a new build
     other = outside_build(ctx)
     if other:
         raise Fail(f"another build is already running in {ctx.folder} (lake pid {', '.join(map(str, other))}), "
@@ -3926,6 +3990,8 @@ def main(argv=None):
         g.add_argument("--full", action="store_true", help="all cores (still lowest priority, nice 19)")
         b.add_argument("--target", help=argparse.SUPPRESS)          # default: the proof's own
         b.add_argument("--submit", action="store_true", help="update this build's pull request about every 10 min")
+        b.add_argument("--new-build", action="store_true",
+                       help="start a new build with its own build_id (for a timed re-run on this computer)")
         xg = b.add_mutually_exclusive_group()
         xg.add_argument("--no-export", dest="auto_export", action="store_false", default=None,
                         help="don't run the 300K export automatically when the build is whole (on by default)")

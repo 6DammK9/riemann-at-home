@@ -2426,9 +2426,9 @@ class Proof300K(unittest.TestCase):
 # ---- tool 1.2.0 (owner, ops #64, 2026-11-28): the version changes with the export features, records say which
 # exporter ran and whether fast exit was on, and a saved record from an older 1.x tool can still be submitted.
 class Version120(unittest.TestCase):
-    def test_version_is_1_2_0(self):
-        self.assertEqual(rah.VERSION, "1.2.0")
-        self.assertEqual(rah.TOOL, "riemann-at-home 1.2.0")
+    def test_version_is_1_2_0_or_later(self):            # 1.3.0 since 2026-11-29 (a re-run is a new build)
+        self.assertGreaterEqual(tuple(map(int, rah.VERSION.split("."))), (1, 2, 0))
+        self.assertEqual(rah.TOOL, f"riemann-at-home {rah.VERSION}")
 
     def test_validate_accepts_older_1x_tools_only(self):
         rec = {"tool": "riemann-at-home 1.1.0"}
@@ -2456,7 +2456,7 @@ def _v120_17m_record_carries_export_options(self):
     code, out, err = self.main("export", "--exporter", self.exporter)
     self.assertEqual(code, 0, err)
     rec = self.latest_record()
-    self.assertEqual(rec["tool"], "riemann-at-home 1.2.0")
+    self.assertEqual(rec["tool"], rah.TOOL)
     self.assertEqual(rec.get("export_exporter"), rah.exporter_name(types.SimpleNamespace()))
     self.assertIs(rec.get("export_fast_exit"), True)
     from unittest import mock
@@ -2482,6 +2482,94 @@ def _v120_300k_record_carries_export_options(self):
 
 Levels.test_v120_17m_record_carries_export_options = _v120_17m_record_carries_export_options
 Export300K.test_v120_300k_record_carries_export_options = _v120_300k_record_carries_export_options
+
+class NewBuild(Sign300K):
+    """A run on the same computer after a whole build is a NEW build (owner, 2026-11-29: "the site should show your
+    best run time"). Before, the computer's build_id was kept forever: a re-run was refused as "bitmap shrank" until
+    it had every module again, its busy time was added to the old build's, and after `finish` nothing was sent."""
+    def bid(self):
+        return self.ctx().build_id(create=False)
+
+    def whole_then_cleared(self):
+        self.build(whole=True)
+        self.assertEqual(self.main("record")[0], 0)
+        self.assertTrue(self.rec()["whole_proof"])
+        old = self.bid()
+        self.build(whole=False)                     # the compiled files are gone: a run from scratch
+        return old
+
+    def test_rerun_after_whole_gets_a_new_build_id(self):
+        old = self.whole_then_cleared()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rah.maybe_new_build(self.ctx(), types.SimpleNamespace(new_build=False))
+        new = self.bid()
+        self.assertNotEqual(new, old)
+        self.assertRegex(new, r"^[0-9a-f]{16}$")
+        self.assertIn(new, out.getvalue()); self.assertIn(old, out.getvalue())
+        self.assertEqual(rah.busy_seconds(self.ctx(), False)[1], 0)          # the new build's clock starts at zero
+        self.assertIn(old, [b["build_id"] for b in self.ctx().conf().get("past_builds", [])])
+        self.assertEqual(self.main("record")[0], 0)
+        self.assertEqual(self.rec()["build_id"], new)                        # its own record, so its own PR
+
+    def test_rerun_after_final_sent_gets_a_new_build_id(self):
+        old = self.whole_then_cleared()
+        c = self.ctx(); c.set_conf(pr={"build_id": old, "final_sent": True})
+        with contextlib.redirect_stdout(io.StringIO()):
+            rah.maybe_new_build(self.ctx(), types.SimpleNamespace(new_build=False))
+        self.assertNotEqual(self.bid(), old)
+
+    def test_unfinished_build_keeps_its_id(self):
+        self.build(whole=False)
+        self.assertEqual(self.main("record")[0], 0)
+        old = self.bid()
+        with contextlib.redirect_stdout(io.StringIO()):
+            rah.maybe_new_build(self.ctx(), types.SimpleNamespace(new_build=False))
+        self.assertEqual(self.bid(), old)                                    # resuming never splits a run
+
+    def test_whole_build_still_compiled_keeps_its_id(self):
+        self.build(whole=True)
+        self.assertEqual(self.main("record")[0], 0)
+        old = self.bid()
+        with contextlib.redirect_stdout(io.StringIO()):
+            rah.maybe_new_build(self.ctx(), types.SimpleNamespace(new_build=False))
+        self.assertEqual(self.bid(), old)                                    # nothing to rebuild, nothing to time
+
+    def test_explicit_new_build(self):
+        self.build(whole=True)
+        self.assertEqual(self.main("record")[0], 0)
+        with self.assertRaises(rah.Fail):                                    # everything compiled: nothing to time
+            rah.maybe_new_build(self.ctx(), types.SimpleNamespace(new_build=True))
+        self.build(whole=False)
+        self.ctx().build_id_file.unlink(); old = self.bid() or self.ctx().build_id()
+        self.assertEqual(self.main("record")[0], 0)                          # an unfinished, half-compiled build
+        with self.assertRaises(rah.Fail):
+            rah.maybe_new_build(self.ctx(), types.SimpleNamespace(new_build=True))
+        self.assertEqual(self.bid(), old)
+        a = rah.parser().parse_args(["build", "--new-build"]) if hasattr(rah, "parser") else None
+        if a is not None:
+            self.assertTrue(a.new_build)
+
+    def test_build_command_offers_the_flag_and_checks_first(self):
+        code, out, err = self.main("build", "--new-build", "--help") if False else (None, "", "")
+        from unittest import mock
+        called = []
+        with mock.patch.object(rah, "maybe_new_build", lambda c, a: called.append(a.new_build) or (_ for _ in ()).throw(rah.Fail("stop"))), \
+             mock.patch.object(rah, "supervisor", lambda c: None):
+            code, out, err = self.main("build", "--new-build")
+        self.assertEqual(called, [True])
+
+    def test_running_build_never_gets_a_new_id(self):
+        old = self.whole_then_cleared()
+        from unittest import mock
+        with mock.patch.object(rah, "supervisor", lambda c: 4242), mock.patch.object(rah, "build_pids", lambda c: []):
+            self.main("build")
+        self.assertEqual(self.bid(), old)
+
+    def test_version_is_1_3_0(self):
+        self.assertEqual(rah.VERSION, "1.3.0")
+
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
