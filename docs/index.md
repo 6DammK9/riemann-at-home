@@ -8,7 +8,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Code and instructions: https://github.com/riemann-at-home/riemann-at-home
 - Discuss on Hacker News: https://news.ycombinator.com/item?id=50594006
 - Raw data: https://riemann-at-home.github.io/riemann-at-home/data.json (format: CONTRACT.md in the repository)
-- Updated: 2026-11-29T07:53:49Z
+- Updated: 2026-11-29T08:08:37Z
 
 ## Totals
 
@@ -90,32 +90,33 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 60. 6DammK9 (github.com/6DammK9): 300K: all 803 modules in 0.4 h, Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz
 61. rogeressig: 300K: all 803 modules in 0.4 h, Apple M4 Pro
 62. matematicaabierta: 300K: all 803 modules in 13.8 h, Apple M1
-63. beammeupscottyyy (github.com/beammeupscottyyy): 300K: all 803 modules in 11.6 h, Apple M3 Pro
+63. beammeupscottyyy: 300K: all 803 modules in 11.6 h, Apple M3 Pro
 64. Nico: 300K: all 803 modules in 42.4 h, Apple M5
 
 ### Building now
 
 - 6DammK9 (github.com/6DammK9): 175,187 of 175,187 17M modules (100.0%), Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz
+- Stephen Frost: 134,245 of 175,187 17M modules (76.6%), AMD Ryzen AI 7 350 w/ Radeon 860M
 - bha: 614 of 803 300K modules (76.5%), 11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz
-- Stephen Frost: 133,816 of 175,187 17M modules (76.4%), AMD Ryzen AI 7 350 w/ Radeon 860M
 - Invinceicube (github.com/Invinceicube): 582 of 803 300K modules (72.5%), Apple M4
-- alvarezjuan (github.com/alvarezjuan): 125,223 of 175,187 17M modules (71.5%), 13th Gen Intel(R) Core(TM) i9-13900H
-- DenysPiven (github.com/DenysPiven): 120,022 of 175,187 17M modules (68.5%), Apple M4 Pro
-- tgragnato (github.com/tgragnato): 113,243 of 175,187 17M modules (64.6%), Intel(R) Celeron(R) J6413 @ 1.80GHz
-- rogeressig: 106,688 of 175,187 17M modules (60.9%), Apple M4 Pro
+- alvarezjuan (github.com/alvarezjuan): 125,887 of 175,187 17M modules (71.9%), 13th Gen Intel(R) Core(TM) i9-13900H
+- DenysPiven (github.com/DenysPiven): 120,484 of 175,187 17M modules (68.8%), Apple M4 Pro
+- tgragnato (github.com/tgragnato): 113,347 of 175,187 17M modules (64.7%), Intel(R) Celeron(R) J6413 @ 1.80GHz
+- rogeressig: 108,338 of 175,187 17M modules (61.8%), Apple M4 Pro
 - Francois Beaune: 64,974 of 175,187 17M modules (37.1%), AMD Ryzen Threadripper 3970X 32-Core Processor
 - rcland12 (github.com/rcland12): 64,772 of 175,187 17M modules (37.0%), AMD EPYC 7742 64-Core Processor
-- Akelodaima (github.com/Akelodaima): 57,051 of 175,187 17M modules (32.6%), Intel(R) Core(TM) Ultra 7 258V
+- Akelodaima (github.com/Akelodaima): 58,024 of 175,187 17M modules (33.1%), Intel(R) Core(TM) Ultra 7 258V
 - Warren Jennings: 54,272 of 175,187 17M modules (31.0%), Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
-- jimjones: 51,262 of 175,187 17M modules (29.3%), Apple M2 Pro
+- jimjones: 51,288 of 175,187 17M modules (29.3%), Apple M2 Pro
 - brothberg (github.com/brothberg): 116 of 803 300K modules (14.4%), Apple M1
 - framiere (github.com/framiere): 21,921 of 175,187 17M modules (12.5%), Apple M4 Pro
-- beammeupscottyyy (github.com/beammeupscottyyy): 13,759 of 175,187 17M modules (7.9%), Apple M3 Pro
+- beammeupscottyyy: 13,835 of 175,187 17M modules (7.9%), Apple M3 Pro
 - Scottl4-lab (github.com/Scottl4-lab): 56 of 803 300K modules (7.0%), Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz
-- beammeupscottyyy (github.com/beammeupscottyyy): 44 of 803 300K modules (5.5%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
+- beammeupscottyyy: 44 of 803 300K modules (5.5%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
 - Carl Aza: 33 of 803 300K modules (4.1%), Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz
 - Aerlinger (github.com/Aerlinger): 3,793 of 175,187 17M modules (2.2%), Apple M5 Pro
 - sergey9295 (github.com/sergey9295): 441 of 175,187 17M modules (0.3%), AMD Ryzen 5 5600X 6-Core Processor
+- beammeupscottyyy: 199 of 175,187 17M modules (0.1%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
 - luvchurchill (github.com/luvchurchill): 1 of 175,187 17M modules (0.0%), Intel(R) Core(TM) i5-9400F CPU @ 2.90GHz
 
 ## Also checked independently by
