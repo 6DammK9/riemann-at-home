@@ -8,7 +8,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Code and instructions: https://github.com/riemann-at-home/riemann-at-home
 - Discuss on Hacker News: https://news.ycombinator.com/item?id=50594006
 - Raw data: https://riemann-at-home.github.io/riemann-at-home/data.json (format: CONTRACT.md in the repository)
-- Updated: 2026-11-29T15:07:04Z
+- Updated: 2026-11-29T15:21:47Z
 
 ## Totals
 
@@ -16,7 +16,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Modules built at least once: 175,187 of 175,187 (100.0%)
 - Modules built 3 or more times: 175,187
 - Whole proofs finished (17M): 28
-- Whole proofs finished (300K): 58
+- Whole proofs finished (300K): 59
 
 ## Leaderboard
 
@@ -92,29 +92,29 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 62. matematicaabierta: 300K: all 803 modules in 13.8 h, Apple M1
 63. beammeupscottyyy: 300K: all 803 modules in 11.6 h, Apple M3 Pro
 64. Nico: 300K: all 803 modules in 42.4 h, Apple M5
+65. Invinceicube (github.com/Invinceicube): 300K: all 803 modules in 14.2 h, Apple M4
 
 ### Building now
 
 - 6DammK9 (github.com/6DammK9): 175,187 of 175,187 17M modules (100.0%), Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz
-- Invinceicube (github.com/Invinceicube): 752 of 803 300K modules (93.6%), Apple M4
 - Stephen Frost: 147,167 of 175,187 17M modules (84.0%), AMD Ryzen AI 7 350 w/ Radeon 860M
-- alvarezjuan (github.com/alvarezjuan): 146,028 of 175,187 17M modules (83.4%), 13th Gen Intel(R) Core(TM) i9-13900H
-- DenysPiven (github.com/DenysPiven): 137,616 of 175,187 17M modules (78.6%), Apple M4 Pro
-- rogeressig: 137,428 of 175,187 17M modules (78.4%), Apple M4 Pro
+- alvarezjuan (github.com/alvarezjuan): 146,309 of 175,187 17M modules (83.5%), 13th Gen Intel(R) Core(TM) i9-13900H
+- rogeressig: 138,778 of 175,187 17M modules (79.2%), Apple M4 Pro
+- DenysPiven (github.com/DenysPiven): 137,793 of 175,187 17M modules (78.7%), Apple M4 Pro
 - bha: 614 of 803 300K modules (76.5%), 11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz
-- tgragnato (github.com/tgragnato): 116,832 of 175,187 17M modules (66.7%), Intel(R) Celeron(R) J6413 @ 1.80GHz
-- Francois Beaune: 107,872 of 175,187 17M modules (61.6%), AMD Ryzen Threadripper 3970X 32-Core Processor
-- rcland12 (github.com/rcland12): 87,539 of 175,187 17M modules (50.0%), AMD EPYC 7742 64-Core Processor
+- tgragnato (github.com/tgragnato): 116,918 of 175,187 17M modules (66.7%), Intel(R) Celeron(R) J6413 @ 1.80GHz
+- Francois Beaune: 110,971 of 175,187 17M modules (63.3%), AMD Ryzen Threadripper 3970X 32-Core Processor
+- rcland12 (github.com/rcland12): 88,490 of 175,187 17M modules (50.5%), AMD EPYC 7742 64-Core Processor
 - Akelodaima (github.com/Akelodaima): 65,873 of 175,187 17M modules (37.6%), Intel(R) Core(TM) Ultra 7 258V
 - Warren Jennings: 54,272 of 175,187 17M modules (31.0%), Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
-- jimjones: 51,858 of 175,187 17M modules (29.6%), Apple M2 Pro
+- jimjones: 51,873 of 175,187 17M modules (29.6%), Apple M2 Pro
 - brothberg (github.com/brothberg): 116 of 803 300K modules (14.4%), Apple M1
 - framiere (github.com/framiere): 21,921 of 175,187 17M modules (12.5%), Apple M4 Pro
 - beammeupscottyyy: 18,636 of 175,187 17M modules (10.6%), Apple M3 Pro
 - Scottl4-lab (github.com/Scottl4-lab): 56 of 803 300K modules (7.0%), Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz
 - beammeupscottyyy: 44 of 803 300K modules (5.5%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
 - Carl Aza: 33 of 803 300K modules (4.1%), Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz
-- beammeupscottyyy: 4,632 of 175,187 17M modules (2.6%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
+- beammeupscottyyy: 4,742 of 175,187 17M modules (2.7%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
 - Aerlinger (github.com/Aerlinger): 3,793 of 175,187 17M modules (2.2%), Apple M5 Pro
 - sergey9295 (github.com/sergey9295): 441 of 175,187 17M modules (0.3%), AMD Ryzen 5 5600X 6-Core Processor
 - luvchurchill (github.com/luvchurchill): 1 of 175,187 17M modules (0.0%), Intel(R) Core(TM) i5-9400F CPU @ 2.90GHz
@@ -164,7 +164,7 @@ We do not certify the mathematics. That the theorems state the Riemann Hypothesi
 
 We join the Lean and Mathlib communities in congratulating Levent Alpöge.
 
-Signatures so far: 63, in the order they first finished.
+Signatures so far: 64, in the order they first finished.
 - xangma (signed 2026-11-25): 17M BUILT, 300K BUILT, EXPORT REPRODUCED, 300K EXPORT REPRODUCED
 - jasonhansel (signed 2026-11-23): 17M BUILT, EXPORT REPRODUCED, RE-CHECKED: con-leche
 - derek-blanchette (signed 2026-11-23): 17M BUILT, 300K BUILT, EXPORT REPRODUCED, 300K EXPORT REPRODUCED
@@ -228,6 +228,7 @@ Signatures so far: 63, in the order they first finished.
 - matematicaabierta (signed 2026-11-28): 300K BUILT
 - beammeupscottyyy (signed 2026-11-28): 300K BUILT, 300K EXPORT REPRODUCED
 - Nico (first finished 2026-11-29, added from their build record): 300K BUILT
+- Invinceicube (signed 2026-11-29): 300K BUILT
 
 Signing is on by default when a build qualifies; withdraw any time with `riemann-at-home sign --cancel`, or ask in an issue to be removed.
 
