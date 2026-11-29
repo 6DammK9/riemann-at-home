@@ -641,10 +641,21 @@ def build_data(dirs, now=None, signed_map=None, firsts=None, published=None) -> 
             # difference means the record changed.
             if secs and mine.get(kh) is not None and abs(mine[kh] * 3600 - secs) > max(216, 0.05 * secs):
                 secs = round(mine[kh] * 3600)
+            # Fastest time (owner, 2026-11-29, ops #75): each person's FASTEST whole build of this proof. Each build
+            # counts with its busy time as first seen whole (ledger key "secs:<proof>:<build_id>"), so a later
+            # re-record of the same build can't move it; their first build keeps the guarded `secs` above.
+            best, best_rec = (secs, pw[0]) if pw else (None, None)
+            for bid, (_, r, _) in pb.items():
+                if not r["whole_proof"] or (pw and r is pw[0]):
+                    continue
+                bs = mine.setdefault(f"secs:{pk}:{bid}", r["busy_seconds"])
+                if best is None or bs < best:
+                    best, best_rec = bs, r
             proofs[pk] = {"modules": union.bit_count(), "n": P["n"], "whole": bool(pw),
                           "finished": mine[kw] if pw else None, "build_hours": mine[kh] if pw else None,
                           # exact, for picking the fastest build (build_hours is rounded to 0.1 h: 300K builds tied)
                           "build_seconds": secs,
+                          "best_seconds": best, "best_machine": mach(best_rec) if best_rec else None,
                           "computers": len(pb), "rank": None,
                           "machine": mach(max(precs, key=lambda r: (r["modules_compiled"], r["recorded"])))}
             if pk == DEFAULT_PROOF:

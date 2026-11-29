@@ -562,12 +562,14 @@ const badges = p => (p.whole_proof ? B17 : "") + (TIERED && has3(p) ? B3 : "");
 const fastestOf = (get) => { let best = null;
   for (const p of DATA.leaderboard || []) { const k = get(p);
     if (!k || k.build_hours == null) continue;
-    const h = k.build_seconds != null ? k.build_seconds / 3600 : k.build_hours;   // exact seconds when the bot has them
+    // exact seconds when the bot has them; a person's fastest whole build of the proof (owner, 2026-11-29, ops #75)
+    const sec = k.best_seconds ?? k.build_seconds, h = sec != null ? sec / 3600 : k.build_hours;
     if (!best || h < best.h || (h === best.h && String(k.finished) < String(best.f)))
       best = {who: p.who || p.name, h, f: k.finished}; }
   return best && best.who; };
 const FAST17 = fastestOf(p => p.whole_proof ? {build_hours: p.proofs?.["17m"]?.build_hours ?? p.build_hours,
                                                build_seconds: p.proofs?.["17m"]?.build_seconds,
+                                               best_seconds: p.proofs?.["17m"]?.best_seconds,
                                                finished: p.proofs?.["17m"]?.finished ?? p.finished} : null);
 const FAST3 = fastestOf(p => has3(p) ? p3(p) : null);
 const isFast = (p, which) => (which === "17m" ? FAST17 : FAST3) === (p.who || p.name);
@@ -629,14 +631,16 @@ if (!TIERED) {
 // The tiered board above stays as the "First to finish" view; a switch at the top of the leaderboard picks one.
 const fastItems = [];
 if (TIERED) {
-  const secs17 = p => p.proofs?.["17m"]?.build_seconds ?? (p.build_hours != null ? p.build_hours * 3600 : null);
-  const secs3 = p => p3(p)?.build_seconds ?? (p3(p)?.build_hours != null ? p3(p).build_hours * 3600 : null);
+  // each person's FASTEST whole build of the proof (owner, 2026-11-29, ops #75); older data: the first finish
+  const secs17 = p => p.proofs?.["17m"]?.best_seconds ?? p.proofs?.["17m"]?.build_seconds ?? (p.build_hours != null ? p.build_hours * 3600 : null);
+  const secs3 = p => p3(p)?.best_seconds ?? p3(p)?.build_seconds ?? (p3(p)?.build_hours != null ? p3(p).build_hours * 3600 : null);
   const tdur = s => { if (s == null) return "?"; s = Math.round(s);
     if (s >= 3600) { const m = Math.round(s / 60); return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} m`; }
     return `${Math.floor(s / 60)} m ${String(s % 60).padStart(2, "0")} s`; };
   const timed = (list, get) => list.filter(p => get(p) != null).sort((a, b) => get(a) - get(b));
   // one line per person, like the compact board: time first (rows are cut off at their right edge)
-  const mrow = (p, rk, s, which, cls) => { const mach = which === "17M" ? p.machine : (p3(p)?.machine || p.machine);
+  const mrow = (p, rk, s, which, cls) => { const mach = which === "17M" ? (p.proofs?.["17m"]?.best_machine || p.machine)
+                                                                         : (p3(p)?.best_machine || p3(p)?.machine || p.machine);
     return `<div class="crow${cls}${rk > FAST_TOP ? " more" : ""}" data-who="${esc(p.who || p.name)}"><span class="rk">${rk}</span>` +
     `${avatar(p, 30)}<span class="nm">${person(p)}</span><span class="bd">${badges(p)}${levelBadge(p.level)}` +
     (rk === 1 ? `<span class="lvl fastb" title="Fastest whole ${which} build">FASTEST ${which}</span>` : "") +
@@ -781,7 +785,8 @@ function personal(DATA) {
   const board = rows.filter(e => e.closest("#board, #board2"));
   (board.length ? board : rows).forEach(e => e.classList.add("me"));
   const row = rows.find(e => e.offsetParent !== null) || rows[0];
-  if (row) setTimeout(() => row.scrollIntoView({behavior: "smooth", block: "center"}), 900);
+  // instant, not smooth: on a long phone page a smooth scroll was still moving when it was looked at (2026-11-29)
+  if (row) setTimeout(() => row.scrollIntoView({behavior: "auto", block: "center"}), 900);
 }
 // Desktop (owner, 2026-11-23): the Leaderboard full width; under it Join in (left) and Building now (right) side by
 // side, ending level: the prompt box stretches to take up any spare room; Also checked independently below both.

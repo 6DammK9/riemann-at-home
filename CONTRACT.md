@@ -242,6 +242,18 @@ Mathlib's RiemannHypothesis; proved theorem is exactly that statement) are their
 - The tool and the bot accept records from any known tool, so a saved 1.1.0 record can still be submitted after
   `update`.
 
+## Fastest build per person (2026-11-29)
+
+- data.json `leaderboard[].proofs.<proof>` carries `build_seconds` (busy seconds of the person's FIRST whole build of
+  that proof, as it was when it first finished) and, since 2026-11-29, `best_seconds` and `best_machine`: the busy
+  seconds and CPU of their FASTEST whole build of that proof.
+- Each build counts with its busy time as first seen whole (the bot's ledger keeps it per build), so a later
+  re-record of the same build can't move it.
+- The page's Fastest time view and its FASTEST badge rank by `best_seconds` (falling back to `build_seconds`).
+  First-finish dates (`finished`), the First to finish order and the joint statement are unchanged.
+- A second build of the same proof on another computer is the way to improve a time: it has its own `build_id` and
+  its own pull request.
+
 ## Build crashes (2026-11-23)
 
 - Lean has segfaulted (exit code 139) near the end of whole builds; a restart finished them. The tool restarts a
