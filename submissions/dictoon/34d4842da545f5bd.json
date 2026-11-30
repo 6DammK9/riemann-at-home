@@ -1,0 +1,48 @@
+{
+  "format": "rah/build/1",
+  "tool": "riemann-at-home 1.4.0",
+  "archive_sha256": "9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "build_folder": "/opt/riemann-at-home/lean",
+  "build_id": "34d4842da545f5bd",
+  "machine": {
+    "os": "Linux 6.18.58.1-microsoft-standard-WSL2",
+    "arch": "x86_64",
+    "cpu": "AMD Ryzen Threadripper 3970X 32-Core Processor",
+    "cores": 64
+  },
+  "started": "2026-11-26T22:25:54Z",
+  "recorded": "2026-11-30T13:33:16Z",
+  "busy_seconds": 214201,
+  "modules_compiled": 175187,
+  "bitmap_b64": "H4sIAAAAAAACA+3BMQ0AAAACoNP+ibWHA1oAAAAAAAAAAAAAAAAAAAAAAAAAAIB3GZLmPp+LVQAA",
+  "olean_digest": "9b97ad8ad971869974c9b089136e8c990b24439e38fcc9b10e7d7066f0a0fa92",
+  "whole_proof": true,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "final": true,
+  "display_name": "Francois Beaune",
+  "sign_statement": true,
+  "export_progress": {
+    "bytes": 61570595788,
+    "seconds": 6083,
+    "left_seconds": null,
+    "peak_memory_gb": 64.74,
+    "done": true
+  },
+  "export_sha256": "5ea74b912147c5c93cc2b6d70cc727cf908df2f62ac6a20480a3fa02f6be244e",
+  "export_bytes": 61570595788,
+  "export_exporter": "lean4export v4.33.0 + parallel 73d9ad9b",
+  "export_fast_exit": false,
+  "crashes": [
+    {
+      "module": "unknown",
+      "code": 1,
+      "at": "2026-11-30T00:56:52Z"
+    }
+  ]
+}
