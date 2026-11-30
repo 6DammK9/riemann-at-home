@@ -29,6 +29,7 @@ def check(ok, what):
 
 print("known tools")
 check("riemann-at-home 1.4.0" in rb.KNOWN_TOOLS, "1.4.0 is a known tool")
+check("riemann-at-home 1.4.1" in rb.KNOWN_TOOLS, "1.4.1 is a known tool (graph build lib leanOptions fix, ops #100)")
 check(rej17({**L2, "tool": "riemann-at-home 1.3.0"}) == [], "a 1.3.0 record is still accepted")
 
 print("build_engine")

@@ -22,7 +22,7 @@ import secrets, unicodedata, shutil, signal, socket, subprocess, sys, tarfile, t
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "1.4.0"
+VERSION = "1.4.1"
 TOOL = f"riemann-at-home {VERSION}"
 # a saved record from an older 1.x tool can still be submitted (ops #64, 2026-11-28); the bot knows the same list
 KNOWN_TOOLS = ("riemann-at-home 1.0.0", "riemann-at-home 1.1.0", TOOL)
@@ -1463,8 +1463,13 @@ class ModuleGraph:
         self.more_args = list(cfg.get("moreLeanArgs", []))
         src = cfg.get("srcDir", ".")
         self.libs = [{"name": l["name"], "src": (self.folder / l.get("srcDir", src)).resolve(),
-                      "roots": l.get("roots", [] if "globs" in l else [l["name"]]), "globs": l.get("globs", [])}
+                      "roots": l.get("roots", [] if "globs" in l else [l["name"]]), "globs": l.get("globs", []),
+                      "options": flatten_options(l.get("leanOptions", {}))}
                      for l in cfg.get("lean_lib", [])]
+        extra = [l["name"] for l in cfg.get("lean_lib", []) if l.get("moreLeanArgs") or l.get("weakLeanArgs")]
+        if extra:                # per-lib Lean arguments are not reproduced here: refuse rather than compile differently
+            raise Fail(f"lean_lib {', '.join(extra)} sets its own Lean arguments, which the graph build does not "
+                       "apply; build this proof with --lake")
         names = [targets] if isinstance(targets, str) else (targets or cfg.get("defaultTargets")
                                                             or [l["name"] for l in self.libs])
         self.targets = [l for l in self.libs if l["name"] in names]
@@ -1592,6 +1597,33 @@ class ModuleGraph:
         """An own module just compiled: its artifacts are known now."""
         self._frag[m] = self._fragment(m)
 
+    @staticmethod
+    def _glob_matches(g: str, m: str) -> bool:
+        """Lake's Glob.matches: `X` is X only, `X.+` its submodules only, `X.*` X and its submodules."""
+        if g.endswith(".+"):
+            return m.startswith(g[:-2] + ".")
+        if g.endswith(".*"):
+            return m == g[:-2] or m.startswith(g[:-2] + ".")
+        return m == g
+
+    def _lib_builds(self, lib: dict, m: str) -> bool:
+        """Lake's LeanLibConfig.isBuildableModule: a glob matches it, or it is a root or under a root that a glob
+        matches (globs default to the roots themselves)."""
+        globs = lib["globs"] or lib["roots"]
+        return (any(self._glob_matches(g, m) for g in globs)
+                or any((m == r or m.startswith(r + ".")) and any(self._glob_matches(g, r) for g in globs)
+                       for r in lib["roots"]))
+
+    def module_options(self, m: str) -> dict:
+        """The Lean options Lake compiles module `m` with: the package's leanOptions, then those of the lean_lib
+        that owns it (e.g. a lib's `synthInstance.maxHeartbeats`). Like Lake's Package.findModule?, the LAST
+        declared lib that can build `m` owns it. Without this, 17M's GroundTheoryFields modules ran out of
+        heartbeats under the graph build (tool 1.4.0, 2026-11-30)."""
+        for l in reversed(self.libs):
+            if self._lib_builds(l, m):
+                return {**self.options, **l["options"]}
+        return dict(self.options)
+
     def setup_json(self, m: str, bits: int) -> str:
         """What Lake writes to .lake/build/ir/<M>.setup.json for this module."""
         parts = []
@@ -1601,7 +1633,7 @@ class ModuleGraph:
                 for k in _BITPOS[byte]:
                     parts.append(self._frag[self.names[bi * 8 + k]])
         return ('{"plugins": [], "package": %s, "options": %s, "name": %s, "isModule": %s, "importArts": {%s}, '
-                '"dynlibs": []}' % (json.dumps(self.pkg), json.dumps(self.options), json.dumps(m),
+                '"dynlibs": []}' % (json.dumps(self.pkg), json.dumps(self.module_options(m)), json.dumps(m),
                                     "true" if self.own[m][1] else "false", ", ".join(parts)))
 
     def paths(self, m: str) -> dict:

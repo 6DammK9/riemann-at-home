@@ -230,7 +230,8 @@ Mathlib's RiemannHypothesis; proved theorem is exactly that statement) are their
   and, once done, `"matches"`, which the bot decides from `export_sha256` (Level 2), never from the record.
   A whole-proof build whose export is in progress is listed in `running`.
 - Known tools: "riemann-at-home 1.0.0", "riemann-at-home 1.1.0", "riemann-at-home 1.2.0" (see "Tool 1.2.0"),
-  "riemann-at-home 1.3.0" (see "Tool 1.3.0"), "riemann-at-home 1.4.0" (see "Tool 1.4.0").
+  "riemann-at-home 1.3.0" (see "Tool 1.3.0"), "riemann-at-home 1.4.0" (see "Tool 1.4.0"),
+  "riemann-at-home 1.4.1" (see "Tool 1.4.1").
 
 ## Tool 1.2.0 (2026-11-28)
 
@@ -256,6 +257,17 @@ Mathlib's RiemannHypothesis; proved theorem is exactly that statement) are their
 - An unfinished build never gets a new id, so resuming never splits one run in two.
 - Nothing changes in the record format or in the bot's checks: "Fastest build per person" already ranks each
   person's fastest whole build, from any computer or build.
+
+## Tool 1.4.1 (2026-11-30)
+
+- Fix: the graph build (`build --ninja`) now compiles each module with its `lean_lib`'s own `leanOptions` on top of
+  the package's, as Lake does. Lake gives a module to the last declared `lean_lib` that can build it. In 1.4.0 only
+  the package options were used, so the 17M proof's `GroundTheoryFields` modules ran without
+  `synthInstance.maxHeartbeats = 400000` and every 17M graph build stopped at `GroundTheory.LocalFields.Interface`
+  (162,410 of 175,187 modules). 300K builds and all Lake builds were not affected.
+- A `lean_lib` with its own `moreLeanArgs` or `weakLeanArgs` is refused by the graph build (use `--lake`); neither
+  proof has one.
+- No change to records or to the bot's checks; the bot knows "riemann-at-home 1.4.1".
 
 ## Tool 1.4.0 (2026-11-29)
 
