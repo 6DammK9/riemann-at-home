@@ -8,7 +8,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Code and instructions: https://github.com/riemann-at-home/riemann-at-home
 - Discuss on Hacker News: https://news.ycombinator.com/item?id=50594006
 - Raw data: https://riemann-at-home.github.io/riemann-at-home/data.json (format: CONTRACT.md in the repository)
-- Updated: 2026-11-30T08:18:36Z
+- Updated: 2026-11-30T08:33:17Z
 
 ## Totals
 
@@ -31,7 +31,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 7. JustinAzoff (github.com/JustinAzoff): 17M: all 175,187 modules in 12.9 h; 300K: all 803 modules in 0.2 h, Oxide Virtual Turin-like Processor, export reproduced, signed the joint statement
 8. apoland (github.com/apoland): 17M: all 175,187 modules in 31.0 h; 300K: all 803 modules in 0.9 h, AMD EPYC (Naples) 32-Core Processor, export reproduced, signed the joint statement
 9. bendian64 (github.com/bendian64): 17M: all 175,187 modules in 17.0 h; 300K: all 803 modules in 0.9 h, Linux 7.2.13-200.fc44.ppc64le, export reproduced, signed the joint statement
-10. rcland12 (github.com/rcland12): 17M: all 175,187 modules in 9.8 h; 300K: all 803 modules in 0.3 h, Intel(R) Xeon(R) Gold 6342 CPU @ 2.80GHz, export reproduced, signed the joint statement
+10. rcland12 (github.com/rcland12): 17M: all 175,187 modules in 9.8 h; 300K: all 803 modules in 0.3 h, AMD EPYC 7742 64-Core Processor, export reproduced, signed the joint statement
 11. Genbox (github.com/Genbox): 17M: all 175,187 modules in 88.1 h; 300K: all 803 modules in 0.3 h, 12th Gen Intel(R) Core(TM) i7-12700K, export reproduced, signed the joint statement
 12. talonius (github.com/talonius): 17M: all 175,187 modules in 18.7 h; 300K: all 803 modules in 0.2 h, AMD Ryzen 9 9950X3D 16-Core Processor, export reproduced, signed the joint statement
 13. Ayake: 17M: all 175,187 modules in 18.2 h; 300K: all 803 modules in 0.6 h, AMD EPYC 7402 24-Core Processor, export reproduced, signed the joint statement
@@ -98,20 +98,19 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 
 ### Building now
 
-- rcland12 (github.com/rcland12): 174,957 of 175,187 17M modules (99.9%), AMD EPYC 7742 64-Core Processor
-- alvarezjuan (github.com/alvarezjuan): 150,511 of 175,187 17M modules (85.9%), 13th Gen Intel(R) Core(TM) i9-13900H
-- DenysPiven (github.com/DenysPiven): 148,875 of 175,187 17M modules (85.0%), Apple M4 Pro
+- alvarezjuan (github.com/alvarezjuan): 150,543 of 175,187 17M modules (85.9%), 13th Gen Intel(R) Core(TM) i9-13900H
+- DenysPiven (github.com/DenysPiven): 148,974 of 175,187 17M modules (85.0%), Apple M4 Pro
 - bha: 614 of 803 300K modules (76.5%), 11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz
-- tgragnato (github.com/tgragnato): 127,689 of 175,187 17M modules (72.9%), Intel(R) Celeron(R) J6413 @ 1.80GHz
+- tgragnato (github.com/tgragnato): 127,822 of 175,187 17M modules (73.0%), Intel(R) Celeron(R) J6413 @ 1.80GHz
 - Warren Jennings: 54,272 of 175,187 17M modules (31.0%), Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
-- jimjones: 53,516 of 175,187 17M modules (30.5%), Apple M2 Pro
+- jimjones: 53,523 of 175,187 17M modules (30.6%), Apple M2 Pro
+- JustinAzoff (github.com/JustinAzoff): 42,325 of 175,187 17M modules (24.2%), Oxide Virtual Turin-like Processor
+- karangoel59 (github.com/karangoel59): 127 of 803 300K modules (15.8%), AMD Ryzen 5 7520U with Radeon Graphics
 - brothberg (github.com/brothberg): 116 of 803 300K modules (14.4%), Apple M1
-- karangoel59 (github.com/karangoel59): 107 of 803 300K modules (13.3%), AMD Ryzen 5 7520U with Radeon Graphics
 - framiere (github.com/framiere): 21,921 of 175,187 17M modules (12.5%), Apple M4 Pro
 - Scottl4-lab (github.com/Scottl4-lab): 87 of 803 300K modules (10.8%), Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz
 - beammeupscottyyy: 18,636 of 175,187 17M modules (10.6%), Apple M3 Pro
-- JustinAzoff (github.com/JustinAzoff): 13,841 of 175,187 17M modules (7.9%), Oxide Virtual Turin-like Processor
-- beammeupscottyyy: 11,432 of 175,187 17M modules (6.5%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
+- beammeupscottyyy: 11,435 of 175,187 17M modules (6.5%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
 - beammeupscottyyy: 44 of 803 300K modules (5.5%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
 - Carl Aza: 40 of 803 300K modules (5.0%), Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz
 - Aerlinger (github.com/Aerlinger): 3,793 of 175,187 17M modules (2.2%), Apple M5 Pro
