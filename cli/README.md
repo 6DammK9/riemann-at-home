@@ -12,6 +12,12 @@ and this README (`sign` prints the joint statement from it).
    computer's random `build_id`. Running it again skips whatever is already done.
 2. `riemann-at-home build [--gentle|--full] [--submit]`: the official `lake build Main`, unchanged, in the
    background at nice 19 (gentle = macOS background policy / Linux SCHED_IDLE). `pause`, `resume`, `stop`, `status`.
+   `build --ninja` (opt in; `--lake` goes back): the same `lean` command `lake build` runs for each module (same flags,
+   LEAN_PATH and `--setup` JSON), started as soon as the module's imports are compiled, from one dependency graph,
+   the way a ninja build does; no ninja install needed. The gain is for 17M (300K builds in about the same time). The
+   export must still match the reference; `.olean` files can differ the way two Lake builds already do, since Lean's
+   output is not fully deterministic. Records say `"build_engine": "graph"`. Lake does not trust the graph build's
+   `.trace` files, so going back to `--lake` on the same build recompiles those modules.
    The build stops by itself when the build disk gets down to 20 GB free, so your computer always keeps room (a whole build is about 120 GB, judging from 84 GB at 70%; with Lean, the tools and that 20 GB, allow roughly 150 GB free). Everything
    compiled so far is kept, and `record` / `submit` still work for the partial build.
 3. `riemann-at-home submit`: sends the latest record to this computer's one pull request on

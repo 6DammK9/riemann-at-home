@@ -2566,9 +2566,186 @@ class NewBuild(Sign300K):
             self.main("build")
         self.assertEqual(self.bid(), old)
 
-    def test_version_is_1_3_0(self):
-        self.assertEqual(rah.VERSION, "1.3.0")
+    def test_version_is_at_least_1_3_0(self):
+        self.assertGreaterEqual(tuple(map(int, rah.VERSION.split("."))), (1, 3, 0))
 
+
+
+class GraphBuild(Sign300K):
+    """`build --ninja` (ops #97, #98): every module from one dependency graph, with the same lean command Lake runs.
+    The bar is the export matching the reference (checked by hand on the 300K proof); .olean files may differ the way
+    two Lake builds do. A volunteer's 254-core 17M build took 9 h 32 m with Lake and 2 h 37 m this way (#12)."""
+
+    def pkg(self, root: Path):
+        """A tiny Lake package: two libs (one by roots, one by glob), a module-system file, an external package
+        with prebuilt .oleans and sources, and a fake Lean core that must be left out of importArts."""
+        (root / "src/Lib/Sub").mkdir(parents=True)
+        (root / "lakefile.toml").write_text(
+            'name = "T"\nsrcDir = "src"\ndefaultTargets = ["Lib", "Main"]\nmoreLeanArgs = ["--tstack=400000"]\n'
+            '[leanOptions]\nautoImplicit = false\npp.unicode.fun = true\n'
+            '[[lean_lib]]\nname = "Lib"\nglobs = ["Lib.+"]\n[[lean_lib]]\nname = "Main"\nroots = ["Main"]\n')
+        (root / "src/Lib/A.lean").write_text("-- a comment\nimport Ext.X\n/- block -/ import Init.Core\n\ndef a := 1\n")
+        (root / "src/Lib/Sub/B.lean").write_text("module\npublic import Lib.A\nmeta import all Ext.Y\n\ndef b := 2\n")
+        (root / "src/Main.lean").write_text("import Lib.Sub.B\nimport Lib.A\ntheorem t : True := trivial\n")
+        (root / "src/Unused.lean").write_text("import Lib.A\n")     # in no target: not built
+        ext = root / "pkgs/ext"; (ext / ".lake/build/lib/lean/Ext").mkdir(parents=True)
+        (ext / "Ext").mkdir()
+        for m, src in (("X", "import Ext.Y\n"), ("Y", "import Init.Core\n")):
+            (ext / f"Ext/{m}.lean").write_text(src)
+            o = ext / f".lake/build/lib/lean/Ext/{m}.olean"; o.write_text("o")
+        for suf in (".olean.server", ".olean.private", ".ir.sig", ".ir"):
+            (ext / f".lake/build/lib/lean/Ext/Y{suf}").write_text("x")
+        core = root / "tc/lib/lean/Init"; core.mkdir(parents=True); (core / "Core.olean").write_text("c")
+        (root / "tc/bin").mkdir(); lean = root / "tc/bin/lean"; lean.write_text("#!/bin/sh\n"); lean.chmod(0o755)
+        return str(lean), [str(ext / ".lake/build/lib/lean"), str(root / "tc/lib/lean"), str(root / ".lake/build/lib/lean")]
+
+    def graph(self):
+        root = self.tmp / "p"; lean, lp = self.pkg(root)
+        return rah.ModuleGraph(root, None, lean, lp)
+
+    def test_header_parsing(self):
+        self.assertEqual(rah.lean_header("-- x\nimport A.B\nimport C\n\ndef f := import D"), (False, ["A.B", "C"]))
+        self.assertEqual(rah.lean_header("module\n/- c\n -/public import A\nmeta import all B\nprivate import C\n"),
+                         (True, ["A", "B", "C"]))
+        self.assertEqual(rah.lean_header("prelude\nimport Init.Prelude\n"), (False, ["Init.Prelude"]))
+        self.assertEqual(rah.flatten_options({"a": 1, "pp": {"unicode": {"fun": True}}}), {"a": 1, "pp.unicode.fun": True})
+
+    def test_graph_reads_targets_imports_and_externals(self):
+        g = self.graph()
+        self.assertEqual(sorted(g.own), ["Lib.A", "Lib.Sub.B", "Main"])          # Unused is in no target
+        self.assertEqual(sorted(g.ext), ["Ext.X", "Ext.Y"])                       # Init.Core is Lean's own
+        self.assertEqual(g.imports["Main"], ["Lib.Sub.B", "Lib.A"])
+        self.assertEqual(g.options, {"autoImplicit": False, "pp.unicode.fun": True})
+        self.assertTrue(g.own["Lib.Sub.B"][1])
+
+    def test_setup_and_command_are_lakes(self):
+        g = self.graph()
+        bits = {}
+        for m in ("Lib.A", "Lib.Sub.B", "Main"):
+            bits[m] = g.closure_bits(m, bits)
+            (g.lib_dir / Path(*m.split("."))).with_suffix(".olean").parent.mkdir(parents=True, exist_ok=True)
+            (g.lib_dir / Path(*m.split("."))).with_suffix(".olean").write_text("o")
+            g.built(m)
+        s = json.loads(g.setup_json("Main", bits["Main"]))
+        self.assertEqual(list(s), ["plugins", "package", "options", "name", "isModule", "importArts", "dynlibs"])
+        self.assertEqual(s["package"], "T"); self.assertFalse(s["isModule"])
+        self.assertEqual(set(s["importArts"]), {"Lib.A", "Lib.Sub.B", "Ext.X", "Ext.Y"})   # transitive, no core
+        y = s["importArts"]["Ext.Y"]
+        self.assertEqual([len(y), len(y[0]), len(y[1])], [2, 3, 2])                 # module-system artifacts
+        self.assertEqual(len(s["importArts"]["Ext.X"]), 1)
+        c = g.command("Main")
+        self.assertEqual(c[:3], [g.lean, "--tstack=400000", str(g.folder / "src/Main.lean")])
+        self.assertEqual(c[3::2], ["-o", "-i", "-c", "--setup", "--json"][:len(c[3::2])])
+        self.assertTrue(c[4].endswith(".lake/build/lib/lean/Main.olean") and c[-1] == "--json")
+
+    def fake_lean(self, fail=()):
+        """A stand-in for lean: writes -o/-i/-c and logs the order it ran in; fails on modules in `fail`."""
+        log = self.tmp / "ran.txt"
+        script = self.tmp / "lean.py"
+        script.write_text(
+            "import sys, pathlib, json\nargs = sys.argv[1:]\no = args[args.index('-o') + 1]\n"
+            f"if any(f in args[1] for f in {list(fail)!r}): print('boom'); sys.exit(139)\n"
+            "for f in ('-o', '-i', '-c'): pathlib.Path(args[args.index(f) + 1]).write_text('x')\n"
+            "s = json.load(open(args[args.index('--setup') + 1]))\n"
+            f"open({str(log)!r}, 'a').write(s['name'] + ' ' + ','.join(sorted(s['importArts'])) + '\\n')\n")
+        return [sys.executable, str(script)], log
+
+    def run_fake(self, g, fail=(), done=()):
+        cmd, log = self.fake_lean(fail)
+        orig = g.command
+        g.command = lambda m: cmd + orig(m)[1:]
+        out = io.StringIO()
+        with unittest.mock.patch.object(rah, "lean_env", lambda: dict(os.environ)):
+            rc = rah.run_graph(g, 4, out, set(done))
+        return rc, out.getvalue(), (log.read_text().splitlines() if log.exists() else [])
+
+    def test_run_compiles_in_dependency_order_and_marks_each_module(self):
+        g = self.graph()
+        rc, out, ran = self.run_fake(g)
+        self.assertEqual(rc, 0, out)
+        order = [l.split()[0] for l in ran]
+        self.assertEqual(order, ["Lib.A", "Lib.Sub.B", "Main"])
+        self.assertEqual(rah.compiled_modules(g.lib_dir), {"Lib.A", "Lib.Sub.B", "Main"})   # olean + trace
+        self.assertIn("✔ [3/3] Built Main", out)
+        self.assertEqual(json.loads((g.lib_dir / "Main.trace").read_text())["riemann-at-home"], "graph build")
+
+    def test_already_compiled_modules_are_skipped(self):
+        g = self.graph()
+        self.run_fake(g)
+        g2 = self.graph.__func__(self) if False else rah.ModuleGraph(g.folder, None, g.lean, [str(p) for p in g.lean_path])
+        rc, out, ran = self.run_fake(g2, done=rah.compiled_modules(g.lib_dir) - {"Main"})
+        self.assertEqual(rc, 0)
+        self.assertEqual([l.split()[0] for l in ran][-1:], ["Main"])
+        self.assertEqual(len(ran), 4)                                   # 3 from the first run, Main again
+
+    def test_a_crash_reads_like_lakes(self):
+        g = self.graph()
+        rc, out, ran = self.run_fake(g, fail=("B.lean",))
+        self.assertEqual(rc, 1)
+        self.assertEqual(rah.crashed_modules(out), [("Lib.Sub.B", 139)])   # status and crash notes see it
+        self.assertNotIn("Main", [l.split()[0] for l in ran])           # its importer never ran
+
+    def test_build_ninja_flag_sets_the_engine(self):
+        self.build(whole=False)
+        with unittest.mock.patch.object(rah, "supervisor", lambda c: None), \
+             unittest.mock.patch.object(rah, "toolchain_of", lambda f: (_ for _ in ()).throw(rah.Fail("stop here"))):
+            self.main("build", "--ninja")
+        self.assertEqual(rah.stored_engine(self.ctx()), "graph")
+        with unittest.mock.patch.object(rah, "supervisor", lambda c: 4242):
+            code, out, err = self.main("build", "--lake")
+        self.assertEqual(code, 1); self.assertIn("stop it first", err)
+        self.assertEqual(rah.stored_engine(self.ctx()), "graph")
+
+    def test_supervisor_runs_the_graph_build(self):
+        self.build(whole=False)
+        c = self.ctx(); c.logs.mkdir(parents=True, exist_ok=True); (c.logs / "engine.txt").write_text("graph")
+        seen = []
+        class Stop(Exception):
+            pass
+        def fake_popen(cmd, **kw):
+            seen.append(cmd); raise Stop()
+        with unittest.mock.patch.object(rah.subprocess, "Popen", fake_popen), \
+             unittest.mock.patch.object(rah, "free_gb", lambda f: 1e9):
+            with self.assertRaises(Stop):
+                rah.cmd_run(c, types.SimpleNamespace(target=None, test_unofficial_folder=True))
+        self.assertIn("_graph", seen[0]); self.assertNotIn("lake", [Path(x).name for x in seen[0]])
+
+    def test_record_says_graph(self):
+        self.build(whole=True)
+        c = self.ctx(); (c.logs / "engine.txt").write_text("graph")
+        self.assertEqual(self.main("record")[0], 0)
+        self.assertEqual(self.rec()["build_engine"], "graph")
+        self.assertEqual([e for e in rah.validate_record(self.rec()) if "build_engine" in e or "keys" in e], [])
+        bad = dict(self.rec(), build_engine="ninja")
+        self.assertTrue(any("build_engine" in e for e in rah.validate_record(bad)))
+        (c.logs / "engine.txt").write_text("lake")
+        self.assertEqual(self.main("record")[0], 0)
+        self.assertNotIn("build_engine", self.rec())
+
+    def test_version_is_1_4_0(self):
+        self.assertEqual(rah.VERSION, "1.4.0")
+
+    @unittest.skipUnless(Path(rah.PROOFS["300k"]["folders"].get(os.uname().sysname, "/x"), ".lake/build/ir/Main.setup.json").is_file(),
+                         "needs the real 300K build folder with Lake's Main.setup.json")
+    def test_setup_matches_lakes_own_for_the_300k_main(self):
+        """Read-only: the graph's Main.setup.json against the one Lake wrote in the real 300K folder."""
+        folder = Path(rah.PROOFS["300k"]["folders"][os.uname().sysname])
+        lean, lp = rah.lake_lean_env(folder)
+        g = rah.ModuleGraph(folder, None, lean, lp)
+        bits = {}
+        order, seen = [], set()
+        def visit(m):
+            for d in g.imports[m]:
+                if d in g.own and d not in seen:
+                    seen.add(d); visit(d); order.append(d)
+        visit("Main")
+        for m in order:
+            bits[m] = g.closure_bits(m, bits); g.built(m)
+        mine = json.loads(g.setup_json("Main", g.closure_bits("Main", bits)))
+        lake = json.loads((folder / ".lake/build/ir/Main.setup.json").read_text())
+        self.assertEqual({k: v for k, v in mine.items() if k != "importArts"},
+                         {k: v for k, v in lake.items() if k != "importArts"})
+        self.assertEqual(mine["importArts"], lake["importArts"])          # as a map: Lean looks names up
 
 
 if __name__ == "__main__":

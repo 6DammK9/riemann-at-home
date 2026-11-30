@@ -53,6 +53,9 @@ optional export step (7) needs a lot.
    (4.33.1) and the Mathlib cache. At the end it asks once whether to post your progress publicly (see 4).
 3. **Build.** `python3 -I cli/riemann-at-home build --gentle` (or `--full`)
    Runs the official `lake build Main`, unchanged, at the lowest priority. `pause`, `resume`, `stop`, `status`.
+   Opt in: `build --ninja` runs the same `lean` commands from one dependency graph instead of through Lake. On many
+   cores the 17M build is much faster (a 254-core build: 2 h 37 m instead of 9 h 32 m); the 300K one takes about as
+   long either way. The export still has to match the reference. Going back to `--lake` recompiles.
    Measured so far: 9 to 19 hours of compute on 16- to 64-core desktops and workstations, about 2 days on a 12-core
    M2 Max; any amount counts. If Lean crashes, the tool restarts the build by itself (up to three times) and keeps
    what was built.

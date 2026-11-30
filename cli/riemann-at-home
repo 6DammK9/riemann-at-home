@@ -22,7 +22,7 @@ import secrets, unicodedata, shutil, signal, socket, subprocess, sys, tarfile, t
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 TOOL = f"riemann-at-home {VERSION}"
 # a saved record from an older 1.x tool can still be submitted (ops #64, 2026-11-28); the bot knows the same list
 KNOWN_TOOLS = ("riemann-at-home 1.0.0", "riemann-at-home 1.1.0", TOOL)
@@ -41,10 +41,11 @@ RECORD_KEYS = ["format", "tool", "archive_sha256", "toolchain", "mathlib_rev", "
 NAME_KEYS = ["display_name"]                    # only when the volunteer chose one (`name`)
 LEVEL_KEYS = ["export_sha256", "export_bytes", "checkers", "sign_statement"]   # Levels 2-3 and the joint statement
 EXPORT_INFO_KEYS = ["export_exporter", "export_fast_exit"]  # which exporter ran, fast exit on or off (tool 1.2.0)
+ENGINE_KEYS = ["build_engine"]                  # "graph" when `build --ninja` compiled modules (tool 1.4.0); absent = lake
 EXPORTER_RE = re.compile(r"lean4export v[0-9][0-9A-Za-z.\-]{0,30}( \+ parallel [0-9a-f]{8})?")
 PROGRESS_KEYS = ["export_progress"]           # how far `export` got: shown on the leaderboard while it runs
 CRASH_KEYS = ["crashes"]                       # Lean crashes during the build: which module, so we learn why
-OPTIONAL_KEYS = NAME_KEYS + LEVEL_KEYS + EXPORT_INFO_KEYS + PROGRESS_KEYS + CRASH_KEYS
+OPTIONAL_KEYS = NAME_KEYS + LEVEL_KEYS + EXPORT_INFO_KEYS + PROGRESS_KEYS + CRASH_KEYS + ENGINE_KEYS
 CRASHES_MAX = 20
 EXPORT_PROGRESS_FIELDS = ["bytes", "seconds", "left_seconds", "peak_memory_gb", "done"]
 EXPORT_STALE = 1800                             # an unfinished export not heard from in 30 min is dropped from records
@@ -1322,6 +1323,9 @@ def cmd_build(ctx: Ctx, a):
         ctx.set_conf(submit={**sc, "auto": True, "upstream": sc.get("upstream") or UPSTREAM})
         print(f"auto-submit on: this build's pull request on {ctx.conf()['submit']['upstream']} is updated about every 10 min")
     sup = supervisor(ctx)
+    if sup and (getattr(a, "ninja", False) or getattr(a, "lake", False)):
+        raise Fail("a build is running; stop it first (riemann-at-home stop) to switch between --ninja and --lake. "
+                   "Everything compiled so far is kept.")
     if sup:
         if mode != stored_mode(ctx) or a.full or a.gentle:
             ctx.mode_file.write_text(mode)
@@ -1332,6 +1336,9 @@ def cmd_build(ctx: Ctx, a):
             print(f"build already running (pid {sup}), {mode}")
         return 0
     maybe_new_build(ctx, a)                   # a run from scratch after a finished build is a new build
+    engine = "graph" if getattr(a, "ninja", False) else "lake" if getattr(a, "lake", False) else stored_engine(ctx)
+    if getattr(a, "ninja", False) or getattr(a, "lake", False):
+        (ctx.logs / "engine.txt").write_text(engine)   # the choice holds for this build's later starts too
     other = outside_build(ctx)
     if other:
         raise Fail(f"another build is already running in {ctx.folder} (lake pid {', '.join(map(str, other))}), "
@@ -1351,6 +1358,7 @@ def cmd_build(ctx: Ctx, a):
     if a.submit_repo:                         # older, dry-run-only setting
         ctx.set_conf(repo=str(Path(a.submit_repo).expanduser().resolve()))
     ctx.mode_file.write_text(mode)
+    (ctx.logs / "engine.txt").write_text(engine)
     target = build_target(ctx, a)
     cmd = ctx.me() + ["_run", "--folder", str(ctx.folder), "--logs", str(ctx.logs)] + ctx.pargs() + \
         (["--target", target] if target else []) + (["--test-unofficial-folder"] if a.test_unofficial_folder else [])
@@ -1364,9 +1372,355 @@ def cmd_build(ctx: Ctx, a):
             raise Fail(f"build failed to start; see {ctx.logs / 'supervisor.log'}")
         time.sleep(0.1)
     print(f"building {'' if ctx.proof == DEFAULT_PROOF else 'the ' + ctx.p['label'] + ' proof, '}"
-          f"`{' '.join(['lake', 'build'] + ([target] if target else []))}` in {ctx.folder} ({mode}), in the background.\n"
+          + (f"from one dependency graph (`build --ninja`: the lean commands of `{' '.join(['lake', 'build'] + ([target] if target else []))}`)"
+             if engine == "graph" else f"`{' '.join(['lake', 'build'] + ([target] if target else []))}`")
+          + f" in {ctx.folder} ({mode}), in the background.\n"
           f"  log: {ctx.logs / 'build.log'}\n  riemann-at-home status | pause | resume | stop")
     return 0
+
+
+# ---------------------------------------------------------------- graph builds (`build --ninja`, opt-in)
+# The official build is `lake build`, unchanged, and stays the default. On computers with many cores Lake schedules
+# a build of this size poorly: a 254-core 17M build took 9 h 32 m with Lake and 2 h 37 m when every module ran from
+# one dependency graph, the way a ninja build does (#12, 2026-11-29). `build --ninja` does that without ninja: for
+# each module this tool runs the same `lean` command Lake runs (same flags, LEAN_PATH and --setup JSON, see the
+# command in any Lake .trace file), as soon as the module's imports are compiled. The bar is the export: on the
+# 300K proof the graph build's export matched the pinned reference exactly. The .olean files can differ the way two
+# Lake builds already do (Lean's output is not fully deterministic): 802 of 803 300K .olean files were byte-identical.
+# Lake does not trust the graph build's .trace files, so going back to `--lake` recompiles. The gain is for 17M.
+ENGINES = ("lake", "graph")
+GRAPH_TRACE = {"riemann-at-home": "graph build"}   # the .trace written next to each .olean the graph build makes
+_BITPOS = [[k for k in range(8) if b >> k & 1] for b in range(256)]
+
+
+def strip_lean_comments(s: str) -> str:
+    out, i, n, depth = [], 0, len(s), 0
+    while i < n:
+        if depth == 0 and s.startswith("--", i):
+            j = s.find("\n", i)
+            i = n if j < 0 else j
+        elif s.startswith("/-", i):
+            depth, i = depth + 1, i + 2
+        elif depth and s.startswith("-/", i):
+            depth, i = depth - 1, i + 2
+        elif depth:
+            i += 1
+        else:
+            out.append(s[i])
+            i += 1
+    return "".join(out)
+
+
+def lean_header(text: str) -> tuple:
+    """(is_module, imports) from a Lean file's header: optional `module`, optional `prelude`, then the imports
+    (`import A`, with `public`, `meta`, `private` and `all` as the module system allows)."""
+    toks = strip_lean_comments(text).split()
+    i, is_module, imports = 0, False, []
+    if i < len(toks) and toks[i] == "module":
+        is_module, i = True, i + 1
+    if i < len(toks) and toks[i] == "prelude":
+        i += 1
+    while i < len(toks):
+        j = i
+        while j < len(toks) and toks[j] in ("public", "meta", "private"):
+            j += 1
+        if j >= len(toks) or toks[j] != "import":
+            break
+        j += 1
+        if j < len(toks) and toks[j] == "all":
+            j += 1
+        if j >= len(toks):
+            break
+        imports.append(toks[j])
+        i = j + 1
+    return is_module, imports
+
+
+def flatten_options(d: dict, pre: str = "") -> dict:
+    """lakefile.toml's `pp.unicode.fun = true` reads as nested tables; Lake passes the dotted option name."""
+    out = {}
+    for k, v in d.items():
+        if isinstance(v, dict):
+            out.update(flatten_options(v, f"{pre}{k}."))
+        else:
+            out[pre + k] = v
+    return out
+
+
+class ModuleGraph:
+    """The package's own modules and their imports, read from lakefile.toml and the sources, plus every external
+    (package) module they import, found on Lake's own LEAN_PATH. Lean's core modules are left out, as Lake does."""
+
+    def __init__(self, folder: Path, targets, lean: str, lean_path: list):
+        import tomllib
+        self.folder = Path(folder).resolve()
+        lf = self.folder / "lakefile.toml"
+        if not lf.is_file():
+            raise Fail(f"{lf} not found: the graph build reads lakefile.toml")
+        cfg = tomllib.loads(lf.read_text())
+        self.pkg = cfg["name"]
+        self.options = flatten_options(cfg.get("leanOptions", {}))
+        self.more_args = list(cfg.get("moreLeanArgs", []))
+        src = cfg.get("srcDir", ".")
+        self.libs = [{"name": l["name"], "src": (self.folder / l.get("srcDir", src)).resolve(),
+                      "roots": l.get("roots", [] if "globs" in l else [l["name"]]), "globs": l.get("globs", [])}
+                     for l in cfg.get("lean_lib", [])]
+        names = [targets] if isinstance(targets, str) else (targets or cfg.get("defaultTargets")
+                                                            or [l["name"] for l in self.libs])
+        self.targets = [l for l in self.libs if l["name"] in names]
+        if not self.targets:
+            raise Fail(f"no lean_lib named {names} in {lf}")
+        self.lean, self.lean_path = lean, [Path(p) for p in lean_path if p]
+        self.core = (Path(lean).resolve().parent.parent / "lib" / "lean").resolve()
+        self.lib_dir = self.folder / ".lake" / "build" / "lib" / "lean"
+        self.ir_dir = self.folder / ".lake" / "build" / "ir"
+        self.own = {}           # own module -> (source path, is_module, imports)
+        self._walk()
+        self._index_external()
+        self.idx, self.names = {}, []
+        self.imports = {m: [i for i in v[2] if i in self.own or i in self.ext] for m, v in self.own.items()}
+        self._ext_bits = {}
+        for m in self.ext:
+            self._bits_external(m)
+        self._frag = {m: self._fragment(m) for m in self.ext}
+
+    # -- reading the package
+    def _own_source(self, mod: str):
+        rel = Path(*mod.split(".")).with_suffix(".lean")
+        for l in self.libs:
+            p = l["src"] / rel
+            if p.is_file():
+                return p
+        return None
+
+    def _glob(self, lib: dict, g: str) -> list:
+        base, tail = (g[:-2], g[-1]) if g.endswith((".+", ".*")) else (g, None)
+        out = []
+        if tail in (None, "*") and (lib["src"] / Path(*base.split("."))).with_suffix(".lean").is_file():
+            out.append(base)
+        if tail:
+            for root, _, files in os.walk(lib["src"] / Path(*base.split("."))):
+                for f in files:
+                    if f.endswith(".lean"):
+                        out.append(".".join(Path(root, f[:-5]).relative_to(lib["src"]).parts))
+        return out
+
+    def _walk(self):
+        todo = []
+        for l in self.targets:
+            todo += l["roots"]
+            for g in l["globs"]:
+                todo += self._glob(l, g)
+        while todo:
+            m = todo.pop()
+            if m in self.own:
+                continue
+            p = self._own_source(m)
+            if p is None:
+                continue
+            is_mod, imps = lean_header(p.read_text(encoding="utf-8", errors="replace"))
+            self.own[m] = (p, is_mod, imps)
+            todo += [i for i in imps if i not in self.own]
+
+    def _index_external(self):
+        """Every external module the own modules need, directly or through other external modules: its .olean
+        (first on LEAN_PATH, as Lean resolves it) and its imports (from the package's source next to its build)."""
+        self.ext = {}            # module -> (olean path, imports)
+        todo = [i for v in self.own.values() for i in v[2] if i not in self.own]
+        while todo:
+            m = todo.pop()
+            if m in self.ext or m in self.own:
+                continue
+            olean = self._find_olean(m)
+            if olean is None:
+                continue                                  # Lean core (or missing: lean reports it, as with Lake)
+            pkg = olean
+            for _ in m.split("."):
+                pkg = pkg.parent
+            srcf = pkg.parent.parent.parent.parent / Path(*m.split(".")).with_suffix(".lean")
+            imps = lean_header(srcf.read_text(encoding="utf-8", errors="replace"))[1] if srcf.is_file() else []
+            self.ext[m] = (olean, imps)
+            todo += [i for i in imps if i not in self.ext]
+
+    def _find_olean(self, m: str):
+        rel = Path(*m.split(".")).with_suffix(".olean")
+        for d in self.lean_path:
+            p = d / rel
+            if p.is_file():
+                return None if p.resolve().is_relative_to(self.core) else p
+        return None
+
+    # -- the import closure (bit sets: external ones kept, own ones while a later module still needs them)
+    def index(self, m: str) -> int:
+        i = self.idx.get(m)
+        if i is None:
+            i = self.idx[m] = len(self.names)
+            self.names.append(m)
+        return i
+
+    def _bits_external(self, root: str):
+        stack = [(root, False)]
+        while stack:
+            m, ready = stack.pop()
+            if m in self._ext_bits:
+                continue
+            deps = [i for i in self.ext[m][1] if i in self.ext]
+            if not ready:
+                stack.append((m, True))
+                stack += [(d, False) for d in deps if d not in self._ext_bits]
+                continue
+            b = 0
+            for d in deps:
+                b |= self._ext_bits[d] | (1 << self.index(d))
+            self._ext_bits[m] = b
+
+    def closure_bits(self, m: str, own_bits: dict) -> int:
+        """All modules m imports, directly or not. own_bits holds the closures of m's own imports."""
+        b = 0
+        for i in self.imports[m]:
+            b |= (own_bits[i] if i in self.own else self._ext_bits[i]) | (1 << self.index(i))
+        return b
+
+    def _fragment(self, m: str) -> str:
+        olean = self.ext[m][0] if m in self.ext else self.lib_dir / Path(*m.split(".")).with_suffix(".olean")
+        first = [str(olean)] + [f"{olean}{s}" for s in (".server", ".private") if Path(f"{olean}{s}").is_file()]
+        ir = olean.with_suffix(".ir")
+        arts = [first] + ([[f"{ir}.sig", str(ir)]] if Path(f"{ir}.sig").is_file() and ir.is_file() else [])
+        return f"{json.dumps(m)}: {json.dumps(arts)}"
+
+    def built(self, m: str):
+        """An own module just compiled: its artifacts are known now."""
+        self._frag[m] = self._fragment(m)
+
+    def setup_json(self, m: str, bits: int) -> str:
+        """What Lake writes to .lake/build/ir/<M>.setup.json for this module."""
+        parts = []
+        raw = bits.to_bytes((bits.bit_length() + 7) // 8, "little")
+        for bi, byte in enumerate(raw):
+            if byte:
+                for k in _BITPOS[byte]:
+                    parts.append(self._frag[self.names[bi * 8 + k]])
+        return ('{"plugins": [], "package": %s, "options": %s, "name": %s, "isModule": %s, "importArts": {%s}, '
+                '"dynlibs": []}' % (json.dumps(self.pkg), json.dumps(self.options), json.dumps(m),
+                                    "true" if self.own[m][1] else "false", ", ".join(parts)))
+
+    def paths(self, m: str) -> dict:
+        rel = Path(*m.split("."))
+        return {"olean": self.lib_dir / rel.with_suffix(".olean"), "ilean": self.lib_dir / rel.with_suffix(".ilean"),
+                "c": self.ir_dir / rel.with_suffix(".c"), "setup": self.ir_dir / rel.with_suffix(".setup.json"),
+                "trace": self.lib_dir / rel.with_suffix(".trace")}
+
+    def command(self, m: str) -> list:
+        """The lean command Lake runs for module m (as in its .trace log)."""
+        p = self.paths(m)
+        return [self.lean, *self.more_args, str(self.own[m][0]), "-o", str(p["olean"]), "-i", str(p["ilean"]),
+                "-c", str(p["c"]), "--setup", str(p["setup"]), "--json"]
+
+
+def stored_engine(ctx: Ctx) -> str:
+    e = read(ctx.logs / "engine.txt").strip()
+    return e if e in ENGINES else "lake"
+
+
+def lake_lean_env(folder: Path) -> tuple:
+    """(lean, LEAN_PATH) exactly as Lake sets them for this folder (`lake env`; it builds nothing)."""
+    lake = which("lake") or "lake"
+    def ask(*cmd):
+        r = subprocess.run([lake, "env", *cmd], cwd=folder, capture_output=True, text=True, env=lean_env())
+        if r.returncode != 0:
+            raise Fail(f"`lake env {' '.join(cmd)}` failed in {folder}: {(r.stderr or r.stdout).strip()[-300:]}")
+        return r.stdout.strip()
+    return ask("sh", "-c", "command -v lean"), ask("printenv", "LEAN_PATH").split(":")
+
+
+def run_graph(graph: ModuleGraph, jobs: int, out, done_already: set, mode=lambda: "full") -> int:
+    """Compile every own module not yet compiled, each as soon as its imports are, at most `jobs` at a time.
+    Progress lines look like Lake's, so status, crash notes and build.log read them the same way."""
+    env = {**lean_env(), "LEAN_PATH": ":".join(str(p) for p in graph.lean_path)}
+    users = {m: [] for m in graph.own}
+    for m, deps in graph.imports.items():
+        for d in deps:
+            if d in graph.own:
+                users[d].append(m)
+    left = {m: sum(d in graph.own for d in deps) for m, deps in graph.imports.items()}
+    needed = {m: len(u) for m, u in users.items()}   # closures kept until every importer has used them
+    own_bits, total, finished, failed = {}, len(graph.own), [0], []
+    ready, running, cv = [m for m, n in left.items() if n == 0], {}, threading.Condition()
+
+    def closure(m):
+        own_bits[m] = graph.closure_bits(m, own_bits)
+        for d in graph.imports[m]:
+            if d in graph.own:
+                needed[d] -= 1
+                if needed[d] == 0:
+                    own_bits.pop(d, None)
+
+    def complete(m):                                  # m is compiled: its importers may be ready
+        graph.built(m)
+        if not users[m]:
+            own_bits.pop(m, None)
+        for u in users[m]:
+            left[u] -= 1
+            if left[u] == 0:
+                ready.append(u)
+
+    def work(m, p):
+        log = p.stdout.read() if p.stdout else ""
+        rc = p.wait()
+        with cv:
+            running.pop(m, None)
+            if rc == 0:
+                graph.paths(m)["trace"].write_text(json.dumps({**GRAPH_TRACE, "tool": TOOL}) + "\n")
+                finished[0] += 1
+                out.write(f"✔ [{finished[0]}/{total}] Built {m}\n")
+                complete(m)
+            else:
+                failed.append(m)
+                out.write(f"✖ [{finished[0] + len(failed)}/{total}] Building {m}\n{log[-4000:]}\n"
+                          f"error: Lean exited with code {rc}\n")
+            out.flush()
+            cv.notify_all()
+
+    with cv:
+        while True:
+            while ready and len(running) < jobs:
+                m = ready.pop()
+                closure(m)
+                if m in done_already:                 # compiled before (by Lake or an earlier graph run)
+                    finished[0] += 1
+                    complete(m)
+                    continue
+                p = graph.paths(m)
+                p["olean"].parent.mkdir(parents=True, exist_ok=True)
+                p["c"].parent.mkdir(parents=True, exist_ok=True)
+                p["trace"].unlink(missing_ok=True)
+                p["setup"].write_text(graph.setup_json(m, own_bits[m]))
+                proc = subprocess.Popen(graph.command(m), env=env, cwd=graph.folder, stdin=subprocess.DEVNULL,
+                                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                if mode() == "gentle":
+                    set_priority([proc.pid], "gentle")
+                running[m] = proc
+                threading.Thread(target=work, args=(m, proc), daemon=True).start()
+            if not running and (not ready or failed):
+                break
+            cv.wait()
+    if failed or finished[0] < total:
+        out.write(f"riemann-at-home: graph build stopped with {finished[0]:,} of {total:,} modules compiled"
+                  + (f"; failed: {', '.join(failed[:5])}" if failed else "") + "\n")
+        return 1
+    out.write(f"riemann-at-home: graph build finished: {total:,} modules\n")
+    return 0
+
+
+def cmd_graph(ctx: Ctx, a):
+    """Internal: the graph build itself (the supervisor runs it under nice, like `lake build`)."""
+    lean, lean_path = lake_lean_env(ctx.folder)
+    t0 = time.time()
+    graph = ModuleGraph(ctx.folder, build_target(ctx, a), lean, lean_path)
+    print(f"riemann-at-home: graph build of {len(graph.own):,} modules ({len(graph.ext):,} from packages), "
+          f"read in {time.time() - t0:.0f} s, {os.cpu_count()} at a time", flush=True)
+    return run_graph(graph, max(1, os.cpu_count() or 1), sys.stdout, compiled_modules(ctx.lib),
+                     mode=lambda: stored_mode(ctx))
 
 
 def build_target(ctx: Ctx, a):
@@ -1428,7 +1782,11 @@ def cmd_run(ctx: Ctx, a):
     mode = stored_mode(ctx)
     tcmd = (["/usr/bin/time", "-l"] if IS_MAC else ["/usr/bin/time", "-v"]) if Path("/usr/bin/time").exists() else []
     target = build_target(ctx, a)
-    cmd = tcmd + ["nice", "-n", "19", which("lake") or "lake", "--no-ansi", "build"] + ([target] if target else [])
+    if stored_engine(ctx) == "graph":     # `build --ninja`: the same lean commands, from one dependency graph
+        cmd = tcmd + ["nice", "-n", "19"] + ctx.me() + ["_graph", "--folder", str(ctx.folder), "--logs", str(ctx.logs)] + \
+            ctx.pargs() + (["--target", target] if target else [])
+    else:
+        cmd = tcmd + ["nice", "-n", "19", which("lake") or "lake", "--no-ansi", "build"] + ([target] if target else [])
     stopping, terminated, disk_low = threading.Event(), threading.Event(), threading.Event()
     cur = {}
 
@@ -1956,6 +2314,8 @@ def make_record(ctx: Ctx, a, final: bool = False) -> dict:
     rec.update(level_fields(ctx, rec))
     if crashes(ctx):
         rec["crashes"] = crashes(ctx)
+    if stored_engine(ctx) == "graph":
+        rec["build_engine"] = "graph"
     if official:
         errs = validate_record(rec)
         if errs:
@@ -2128,6 +2488,8 @@ def validate_levels(rec: dict) -> list:
             errs.append("export_sha256 must be 64 lowercase hex characters")
         if not (type(rec.get("export_bytes")) is int and rec["export_bytes"] >= 0):
             errs.append("export_bytes must be a non-negative integer")
+    if "build_engine" in rec and rec["build_engine"] != "graph":
+        errs.append("build_engine must be \"graph\" (leave it out for a lake build)")
     if any(k in rec for k in EXPORT_INFO_KEYS):
         if "export_sha256" not in rec:
             errs.append("export_exporter and export_fast_exit need export_sha256")
@@ -3992,6 +4354,12 @@ def main(argv=None):
         b.add_argument("--submit", action="store_true", help="update this build's pull request about every 10 min")
         b.add_argument("--new-build", action="store_true",
                        help="start a new build with its own build_id (for a timed re-run on this computer)")
+        eg = b.add_mutually_exclusive_group()
+        eg.add_argument("--ninja", action="store_true",
+                        help="opt in: compile every module from one dependency graph, like a ninja build (the same "
+                             "lean commands as `lake build`, scheduled by this tool; much faster on many cores, "
+                             "no ninja install needed)")
+        eg.add_argument("--lake", action="store_true", help="back to the official `lake build` (the default)")
         xg = b.add_mutually_exclusive_group()
         xg.add_argument("--no-export", dest="auto_export", action="store_false", default=None,
                         help="don't run the 300K export automatically when the build is whole (on by default)")
@@ -4064,6 +4432,8 @@ def main(argv=None):
     y = sub.add_parser("_autosubmit", parents=[hidden])   # internal: what the supervisor runs every ~10 min
     y.add_argument("--test-unofficial-folder", action="store_true")
     sub.add_parser("_autosubmit_loop", parents=[hidden])  # internal: interval loop for a build started by an older version
+    gx = sub.add_parser("_graph", parents=[hidden])   # internal: the graph build the supervisor runs (--ninja)
+    gx.add_argument("--target")
     x = sub.add_parser("_run", parents=[hidden])   # internal: the background supervisor
     x.add_argument("--target")
     x.add_argument("--test-unofficial-folder", action="store_true")
@@ -4083,7 +4453,7 @@ def main(argv=None):
               "status": cmd_status, "sweep": cmd_sweep, "update": cmd_update, "record": cmd_record, "finish": cmd_finish, "name": cmd_name, "submit": cmd_submit, "page": cmd_page,
               "export": cmd_export, "recheck": cmd_recheck, "sign": cmd_sign, "_autosubmit": cmd_autosubmit,
               "_autosubmit_loop": cmd_autosubmit_loop,
-              "_run": cmd_run}[a.cmd]
+              "_run": cmd_run, "_graph": cmd_graph}[a.cmd]
         return fn(ctx, a) or 0
     except Fail as e:
         print(f"riemann-at-home: {e}", file=sys.stderr)

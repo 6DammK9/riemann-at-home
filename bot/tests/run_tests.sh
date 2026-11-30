@@ -201,6 +201,7 @@ python3 -I tests/check_v120.py && echo "--> ok" || { echo "--> TEST FAILED"; fai
 print "=== Fastest time: each person's fastest whole build (ops #75)"
 python3 -I tests/check_best_build.py && echo "--> ok" || { echo "--> TEST FAILED"; fails=$((fails+1)); }
 python3 -I tests/check_same_computer_rerun.py && echo "--> ok" || { echo "--> TEST FAILED"; fails=$((fails+1)); }
+python3 -I tests/check_graph_engine.py && echo "--> ok" || { echo "--> TEST FAILED"; fails=$((fails+1)); }
 print
 print "=== a renamed GitHub account: one row, old-login PRs still accepted (2026-11-26)"
 python3 -I tests/check_renamed.py && echo "--> ok" || { echo "--> TEST FAILED"; fails=$((fails+1)); }

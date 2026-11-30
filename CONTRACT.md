@@ -230,7 +230,7 @@ Mathlib's RiemannHypothesis; proved theorem is exactly that statement) are their
   and, once done, `"matches"`, which the bot decides from `export_sha256` (Level 2), never from the record.
   A whole-proof build whose export is in progress is listed in `running`.
 - Known tools: "riemann-at-home 1.0.0", "riemann-at-home 1.1.0", "riemann-at-home 1.2.0" (see "Tool 1.2.0"),
-  "riemann-at-home 1.3.0" (see "Tool 1.3.0").
+  "riemann-at-home 1.3.0" (see "Tool 1.3.0"), "riemann-at-home 1.4.0" (see "Tool 1.4.0").
 
 ## Tool 1.2.0 (2026-11-28)
 
@@ -256,6 +256,26 @@ Mathlib's RiemannHypothesis; proved theorem is exactly that statement) are their
 - An unfinished build never gets a new id, so resuming never splits one run in two.
 - Nothing changes in the record format or in the bot's checks: "Fastest build per person" already ranks each
   person's fastest whole build, from any computer or build.
+
+## Tool 1.4.0 (2026-11-29)
+
+- `build --ninja` (opt in; `build --lake` goes back) compiles the proof from one dependency graph, the way a ninja
+  build does, without needing ninja: for each module the tool runs the same `lean` command `lake build` runs (same
+  flags, `LEAN_PATH` and `--setup` JSON, as in Lake's `.trace` logs), as soon as the module's imports are compiled.
+  `lake build` stays the official default.
+- The bar is the export: on the 300K proof the graph build's export matched the pinned reference exactly
+  (baf221c8...6fc1, 4,485,867,644 bytes) and its axiom check passed. The `.olean` files, and so `olean_digest`, can
+  differ the way they already differ between two Lake builds, because Lean's output is not fully deterministic
+  (300K Lake builds on main fall into 4 digest groups; the graph build matched 802 of 803 `.olean` files of a Lake
+  build byte for byte).
+- The gain is for the 17M proof: a volunteer's 254-core 17M build took 9 h 32 m with Lake and 2 h 37 m this way
+  (#12). The 300K proof builds in about the same time either way.
+- Each module the graph build compiles gets a `.trace` saying so instead of Lake's. Lake does not trust those, so
+  switching back to `--lake` on the same build recompiles those modules.
+- Records of a build made with `--ninja` carry `"build_engine": "graph"` (optional; absent = Lake; any other value is
+  refused).
+- The speed check is unchanged: the volunteer's graph build averaged about 290 modules per core per hour; the limit is
+  1,000.
 
 ## Fastest build per person (2026-11-29)
 
