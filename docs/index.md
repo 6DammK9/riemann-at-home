@@ -8,7 +8,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Code and instructions: https://github.com/riemann-at-home/riemann-at-home
 - Discuss on Hacker News: https://news.ycombinator.com/item?id=50594006
 - Raw data: https://riemann-at-home.github.io/riemann-at-home/data.json (format: CONTRACT.md in the repository)
-- Updated: 2026-11-30T11:59:48Z
+- Updated: 2026-11-30T12:14:39Z
 
 ## Totals
 
@@ -16,7 +16,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Modules built at least once: 175,187 of 175,187 (100.0%)
 - Modules built 3 or more times: 175,187
 - Whole proofs finished (17M): 32
-- Whole proofs finished (300K): 60
+- Whole proofs finished (300K): 61
 
 ## Leaderboard
 
@@ -95,23 +95,23 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 65. Nico: 300K: all 803 modules in 42.4 h, Apple M5
 66. Invinceicube (github.com/Invinceicube): 300K: all 803 modules in 14.2 h, Apple M4
 67. Gurisatti (github.com/Gurisatti): 300K: all 803 modules in 1.5 h, Intel(R) Core(TM) Ultra 7 258V
+68. karangoel59 (github.com/karangoel59): 300K: all 803 modules in 4.6 h, AMD Ryzen 5 7520U with Radeon Graphics
 
 ### Building now
 
-- karangoel59 (github.com/karangoel59): 785 of 803 300K modules (97.8%), AMD Ryzen 5 7520U with Radeon Graphics
 - alvarezjuan (github.com/alvarezjuan): 150,719 of 175,187 17M modules (86.0%), 13th Gen Intel(R) Core(TM) i9-13900H
-- DenysPiven (github.com/DenysPiven): 150,389 of 175,187 17M modules (85.8%), Apple M4 Pro
+- DenysPiven (github.com/DenysPiven): 150,430 of 175,187 17M modules (85.9%), Apple M4 Pro
 - bha: 614 of 803 300K modules (76.5%), 11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz
-- tgragnato (github.com/tgragnato): 130,156 of 175,187 17M modules (74.3%), Intel(R) Celeron(R) J6413 @ 1.80GHz
+- tgragnato (github.com/tgragnato): 130,321 of 175,187 17M modules (74.4%), Intel(R) Celeron(R) J6413 @ 1.80GHz
 - Warren Jennings: 54,272 of 175,187 17M modules (31.0%), Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
-- jimjones: 53,931 of 175,187 17M modules (30.8%), Apple M2 Pro
+- jimjones: 53,946 of 175,187 17M modules (30.8%), Apple M2 Pro
 - brothberg (github.com/brothberg): 116 of 803 300K modules (14.4%), Apple M1
 - framiere (github.com/framiere): 21,921 of 175,187 17M modules (12.5%), Apple M4 Pro
 - Scottl4-lab (github.com/Scottl4-lab): 95 of 803 300K modules (11.8%), Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz
 - beammeupscottyyy: 18,636 of 175,187 17M modules (10.6%), Apple M3 Pro
-- beammeupscottyyy: 12,276 of 175,187 17M modules (7.0%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
+- beammeupscottyyy: 12,404 of 175,187 17M modules (7.1%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
 - beammeupscottyyy: 44 of 803 300K modules (5.5%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
-- Carl Aza: 40 of 803 300K modules (5.0%), Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz
+- Carl Aza: 42 of 803 300K modules (5.2%), Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz
 - Aerlinger (github.com/Aerlinger): 3,793 of 175,187 17M modules (2.2%), Apple M5 Pro
 - sergey9295 (github.com/sergey9295): 441 of 175,187 17M modules (0.3%), AMD Ryzen 5 5600X 6-Core Processor
 - luvchurchill (github.com/luvchurchill): 1 of 175,187 17M modules (0.0%), Intel(R) Core(TM) i5-9400F CPU @ 2.90GHz
@@ -161,7 +161,7 @@ We do not certify the mathematics. That the theorems state the Riemann Hypothesi
 
 We join the Lean and Mathlib communities in congratulating Levent Alpöge.
 
-Signatures so far: 66, in the order they first finished.
+Signatures so far: 67, in the order they first finished.
 - xangma (signed 2026-11-25): 17M BUILT, 300K BUILT, EXPORT REPRODUCED, 300K EXPORT REPRODUCED
 - jasonhansel (signed 2026-11-23): 17M BUILT, EXPORT REPRODUCED, RE-CHECKED: con-leche
 - derek-blanchette (signed 2026-11-23): 17M BUILT, 300K BUILT, EXPORT REPRODUCED, 300K EXPORT REPRODUCED
@@ -228,6 +228,7 @@ Signatures so far: 66, in the order they first finished.
 - Invinceicube (signed 2026-11-29): 300K BUILT, 300K EXPORT REPRODUCED
 - Gurisatti (signed 2026-11-29): 300K BUILT, 300K EXPORT REPRODUCED
 - Stephen Frost (first finished 2026-11-30, added from their build record): 17M BUILT
+- karangoel59 (signed 2026-11-30): 300K BUILT
 
 Signing is on by default when a build qualifies; withdraw any time with `riemann-at-home sign --cancel`, or ask in an issue to be removed.
 
