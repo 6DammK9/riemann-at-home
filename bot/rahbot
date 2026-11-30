@@ -1143,6 +1143,11 @@ def comment_body(rejects, flags, kept):
     return "\n".join(lines)
 
 
+CODE_PR_BODY = ("This pull request changes code, not a build record, so the bot leaves it open for the maintainer to "
+                "review. Build records go in their own pull request that adds only "
+                "submissions/<your-login>/<build_id>.json (`riemann-at-home submit` opens it).\n\n(rahbot)")
+
+
 def close_body(reason):
     return "\n".join([f"Closing: {reason}.", "",
                       "`riemann-at-home submit` opens one PR per computer that adds only "
@@ -1264,6 +1269,22 @@ def cmd_poll(a):
     for n in [n for n in st.data["prs"] if n not in open_numbers]:
         print(f"#{n}: no longer open; its last accepted version stays on the board")
         st.drop(n, keep_record=True)
+
+    # A PR that changes no file under submissions/ is a code change for the maintainer, not a build submission
+    # (owner, 2026-11-30, ops #103: a correct fix was closed within 2 minutes). It stays open, gets one comment, and no
+    # submission check runs on it. A PR mixing submissions/ with other files is still closed below.
+    code_seen = st.data.setdefault("code_prs", [])
+    code = [p for p in prs if p["files"] and not any(f["path"].startswith("submissions/") for f in p["files"])]
+    for pr in code:
+        n = str(pr["number"])
+        if n in code_seen:
+            print(f"#{n} {pr['author']}: CODE CHANGE, left open for the maintainer (already commented)")
+            continue
+        print(f"#{n} {pr['author']}: CODE CHANGE, left open for the maintainer, comment")
+        src.comment(pr, CODE_PR_BODY)
+        code_seen.append(n)
+    st.data["code_prs"] = [n for n in code_seen if n in open_numbers]
+    prs = [p for p in prs if p not in code]
 
     open_builds, todo, paths = {}, [], {}
     for pr in prs:

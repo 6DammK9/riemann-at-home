@@ -76,6 +76,9 @@ by whoever publishes data.json (the bot), unchanged from the reference list.
 
 - A submission PR adds exactly one new file under `submissions/<login>/` and touches nothing else. Rejected PRs are
   closed with a comment listing the reasons; the volunteer resubmits as a new PR.
+- Code changes (2026-11-30): a PR that changes no file under `submissions/` is a code change, not a submission. The bot
+  leaves it open for the maintainer, comments once that it does so, and runs no submission check on it. A PR that
+  changes a file under `submissions/` and anything else is still closed.
 - Unknown fields are rejected. `machine` = {os, arch, cpu: strings; cores: integer}. Record ≤ 256 KB.
 - `recorded` > `started`, not in the future (10 min skew allowed), and after the person's last accepted record.
   `busy_seconds` ≤ `recorded − started`. Bitmap non-empty, no bits past module N−1.

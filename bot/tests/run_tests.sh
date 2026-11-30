@@ -202,6 +202,8 @@ print "=== Fastest time: each person's fastest whole build (ops #75)"
 python3 -I tests/check_best_build.py && echo "--> ok" || { echo "--> TEST FAILED"; fails=$((fails+1)); }
 python3 -I tests/check_same_computer_rerun.py && echo "--> ok" || { echo "--> TEST FAILED"; fails=$((fails+1)); }
 python3 -I tests/check_graph_engine.py && echo "--> ok" || { echo "--> TEST FAILED"; fails=$((fails+1)); }
+print "=== code-only PRs stay open for the maintainer (ops #103)"
+python3 -I tests/check_code_pr.py > /dev/null && echo "--> ok" || { echo "--> TEST FAILED"; fails=$((fails+1)); }
 print
 print "=== a renamed GitHub account: one row, old-login PRs still accepted (2026-11-26)"
 python3 -I tests/check_renamed.py && echo "--> ok" || { echo "--> TEST FAILED"; fails=$((fails+1)); }
