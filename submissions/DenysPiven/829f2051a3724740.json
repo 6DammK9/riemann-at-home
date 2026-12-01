@@ -1,0 +1,35 @@
+{
+  "format": "rah/build/1",
+  "tool": "riemann-at-home 1.4.1",
+  "proof": "300k",
+  "source_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "build_folder": "/Users/Shared/riemann-at-home/grh",
+  "build_id": "829f2051a3724740",
+  "machine": {
+    "os": "Darwin 27.2.0",
+    "arch": "arm64",
+    "cpu": "Apple M4 Pro",
+    "cores": 14
+  },
+  "started": "2026-12-01T10:56:56Z",
+  "recorded": "2026-12-01T11:23:45Z",
+  "busy_seconds": 1283,
+  "modules_compiled": 803,
+  "bitmap_b64": "H4sIAAAAAAACE/v/n/aAHQAeG9rWZQAAAA==",
+  "olean_digest": "a358cb645a5d17af318c3d80207abc9bf9fd5e8c550af10fe0086126efe9575d",
+  "whole_proof": true,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "final": true,
+  "sign_statement": true,
+  "export_sha256": "baf221c81749bf4bcbd6cd56238adfb4e8e780c38ef92d6a7ab458d57df36fc1",
+  "export_bytes": 4485867644,
+  "export_exporter": "lean4export v4.35.0",
+  "export_fast_exit": true,
+  "build_engine": "graph"
+}
