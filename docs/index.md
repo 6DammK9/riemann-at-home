@@ -8,7 +8,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Code and instructions: https://github.com/riemann-at-home/riemann-at-home
 - Discuss on Hacker News: https://news.ycombinator.com/item?id=50594006
 - Raw data: https://riemann-at-home.github.io/riemann-at-home/data.json (format: CONTRACT.md in the repository)
-- Updated: 2026-12-01T21:30:37Z
+- Updated: 2026-12-01T21:45:31Z
 
 ## Totals
 
@@ -102,18 +102,18 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 
 ### Building now
 
-- alvarezjuan (github.com/alvarezjuan): 154,041 of 175,187 17M modules (87.9%), 13th Gen Intel(R) Core(TM) i9-13900H
-- tgragnato (github.com/tgragnato): 146,338 of 175,187 17M modules (83.5%), Intel(R) Celeron(R) J6413 @ 1.80GHz
+- alvarezjuan (github.com/alvarezjuan): 154,044 of 175,187 17M modules (87.9%), 13th Gen Intel(R) Core(TM) i9-13900H
+- tgragnato (github.com/tgragnato): 146,518 of 175,187 17M modules (83.6%), Intel(R) Celeron(R) J6413 @ 1.80GHz
+- 6DammK9 (github.com/6DammK9): 136,873 of 175,187 17M modules (78.1%), Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz
 - bha: 614 of 803 300K modules (76.5%), 11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz
-- 6DammK9 (github.com/6DammK9): 133,033 of 175,187 17M modules (75.9%), Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz
-- jimjones: 57,273 of 175,187 17M modules (32.7%), Apple M2 Pro
+- jimjones: 57,289 of 175,187 17M modules (32.7%), Apple M2 Pro
 - Warren Jennings: 54,272 of 175,187 17M modules (31.0%), Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 - Scottl4-lab (github.com/Scottl4-lab): 152 of 803 300K modules (18.9%), Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz
 - brothberg (github.com/brothberg): 116 of 803 300K modules (14.4%), Apple M1
 - framiere (github.com/framiere): 21,921 of 175,187 17M modules (12.5%), Apple M4 Pro
+- Gurisatti (github.com/Gurisatti): 18,845 of 175,187 17M modules (10.8%), Intel(R) Core(TM) Ultra 7 258V
 - beammeupscottyyy: 18,636 of 175,187 17M modules (10.6%), Apple M3 Pro
-- Gurisatti (github.com/Gurisatti): 18,365 of 175,187 17M modules (10.5%), Intel(R) Core(TM) Ultra 7 258V
-- beammeupscottyyy: 18,309 of 175,187 17M modules (10.5%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
+- beammeupscottyyy: 18,323 of 175,187 17M modules (10.5%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
 - Carl Aza: 78 of 803 300K modules (9.7%), Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz
 - beammeupscottyyy: 44 of 803 300K modules (5.5%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
 - econman-aristotle (github.com/econman-aristotle): 7,638 of 175,187 17M modules (4.4%), 13th Gen Intel(R) Core(TM) i7-13700
