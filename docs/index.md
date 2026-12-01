@@ -8,7 +8,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Code and instructions: https://github.com/riemann-at-home/riemann-at-home
 - Discuss on Hacker News: https://news.ycombinator.com/item?id=50594006
 - Raw data: https://riemann-at-home.github.io/riemann-at-home/data.json (format: CONTRACT.md in the repository)
-- Updated: 2026-12-01T07:57:06Z
+- Updated: 2026-12-01T08:11:47Z
 
 ## Totals
 
@@ -101,13 +101,13 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 
 ### Building now
 
-- DenysPiven (github.com/DenysPiven): 174,598 of 175,187 17M modules (99.7%), Apple M4 Pro
-- Francois Beaune: 160,603 of 175,187 17M modules (91.7%), AMD Ryzen Threadripper 3970X 32-Core Processor
+- DenysPiven (github.com/DenysPiven): 174,712 of 175,187 17M modules (99.7%), Apple M4 Pro
+- Francois Beaune: 161,717 of 175,187 17M modules (92.3%), AMD Ryzen Threadripper 3970X 32-Core Processor
 - alvarezjuan (github.com/alvarezjuan): 153,052 of 175,187 17M modules (87.4%), 13th Gen Intel(R) Core(TM) i9-13900H
-- tgragnato (github.com/tgragnato): 136,550 of 175,187 17M modules (77.9%), Intel(R) Celeron(R) J6413 @ 1.80GHz
+- tgragnato (github.com/tgragnato): 136,858 of 175,187 17M modules (78.1%), Intel(R) Celeron(R) J6413 @ 1.80GHz
 - bha: 614 of 803 300K modules (76.5%), 11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz
 - NONEBBK (github.com/NONEBBK): 395 of 803 300K modules (49.2%), Intel(R) Core(TM) Ultra 9 285H
-- jimjones: 55,936 of 175,187 17M modules (31.9%), Apple M2 Pro
+- jimjones: 55,953 of 175,187 17M modules (31.9%), Apple M2 Pro
 - Warren Jennings: 54,272 of 175,187 17M modules (31.0%), Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 - Scottl4-lab (github.com/Scottl4-lab): 152 of 803 300K modules (18.9%), Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz
 - brothberg (github.com/brothberg): 116 of 803 300K modules (14.4%), Apple M1
