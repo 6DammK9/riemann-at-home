@@ -8,14 +8,14 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Code and instructions: https://github.com/riemann-at-home/riemann-at-home
 - Discuss on Hacker News: https://news.ycombinator.com/item?id=50594006
 - Raw data: https://riemann-at-home.github.io/riemann-at-home/data.json (format: CONTRACT.md in the repository)
-- Updated: 2026-12-01T09:55:37Z
+- Updated: 2026-12-01T10:10:18Z
 
 ## Totals
 
 - Builders: 80
 - Modules built at least once: 175,187 of 175,187 (100.0%)
 - Modules built 3 or more times: 175,187
-- Whole proofs finished (17M): 32
+- Whole proofs finished (17M): 33
 - Whole proofs finished (300K): 64
 
 ## Leaderboard
@@ -48,37 +48,37 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 24. yum-food (github.com/yum-food): 17M: all 175,187 modules in 17.4 h; 300K: all 803 modules in 0.3 h, AMD EPYC 9115 16-Core Processor
 25. rogeressig: 17M: all 175,187 modules in 40.2 h; 300K: all 803 modules in 0.4 h, Apple M4 Pro, exporting now
 26. Stephen Frost: 17M: all 175,187 modules in 69.4 h; 300K: all 803 modules in 1.0 h, AMD Ryzen AI 7 350 w/ Radeon 860M, exporting now
+27. DenysPiven (github.com/DenysPiven): 17M: all 175,187 modules in 92.4 h; 300K: all 803 modules in 0.6 h, Apple M4 Pro
 
 ### 17M proof built
 
-27. jasonhansel (github.com/jasonhansel): 17M: all 175,187 modules in 11.4 h, Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz, export reproduced, signed the joint statement
-28. gebhardtr (github.com/gebhardtr): 17M: all 175,187 modules in 60.4 h, AMD RYZEN AI MAX+ 395 w/ Radeon 8060S, export reproduced, signed the joint statement
-29. Andrea Shepard: 17M: all 175,187 modules in 13.9 h, AMD Ryzen Threadripper PRO 3975WX 32-Cores, export reproduced, signed the joint statement
-30. sanzgiri (github.com/sanzgiri): 17M: all 175,187 modules in 41.0 h, Apple M4 Max, export reproduced, signed the joint statement
-31. milhouse1337 (github.com/milhouse1337): 17M: all 175,187 modules in 90.6 h, Apple M3 Ultra, export reproduced, signed the joint statement
-32. Ununhexium: 17M: all 175,187 modules in 57.5 h, AMD Ryzen 7 5700G with Radeon Graphics
+28. jasonhansel (github.com/jasonhansel): 17M: all 175,187 modules in 11.4 h, Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz, export reproduced, signed the joint statement
+29. gebhardtr (github.com/gebhardtr): 17M: all 175,187 modules in 60.4 h, AMD RYZEN AI MAX+ 395 w/ Radeon 8060S, export reproduced, signed the joint statement
+30. Andrea Shepard: 17M: all 175,187 modules in 13.9 h, AMD Ryzen Threadripper PRO 3975WX 32-Cores, export reproduced, signed the joint statement
+31. sanzgiri (github.com/sanzgiri): 17M: all 175,187 modules in 41.0 h, Apple M4 Max, export reproduced, signed the joint statement
+32. milhouse1337 (github.com/milhouse1337): 17M: all 175,187 modules in 90.6 h, Apple M3 Ultra, export reproduced, signed the joint statement
+33. Ununhexium: 17M: all 175,187 modules in 57.5 h, AMD Ryzen 7 5700G with Radeon Graphics
 
 ### 300K proof built
 
-33. VoX (github.com/VoX): 300K: all 803 modules in 0.5 h, AMD Ryzen 7 7800X3D 8-Core Processor
-34. signal-11: 300K: all 803 modules in 0.2 h, AMD Ryzen 9 9950X3D 16-Core Processor
-35. jk563 (github.com/jk563): 300K: all 803 modules in 0.8 h, AMD Ryzen 5 5600X 6-Core Processor
-36. jimjones: 300K: all 803 modules in 0.6 h, Apple M2 Pro
-37. tgragnato (github.com/tgragnato): 300K: all 803 modules in 1.0 h, Intel(R) Celeron(R) J6413 @ 1.80GHz
-38. ptescher (github.com/ptescher): 300K: all 803 modules in 6.0 h, Apple M4
-39. janfrode (github.com/janfrode): 300K: all 803 modules in 1.2 h, Apple M5 Max
-40. RealMonk (github.com/RealMonk): 300K: all 803 modules in 0.3 h, AMD Ryzen 9 9950X3D 16-Core Processor
-41. gero-stack (github.com/gero-stack): 300K: all 803 modules in 0.9 h, AMD Ryzen 7 7800X3D 8-Core Processor
-42. ksdme (github.com/ksdme): 300K: all 803 modules in 12.0 h, Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz
-43. Connell McGinley: 300K: all 803 modules in 4.8 h, Apple M2 Pro
-44. ic: 300K: all 803 modules in 5.3 h, Apple M4 Max
-45. Xuarig (github.com/Xuarig): 300K: all 803 modules in 0.4 h, AMD Ryzen 9 9900X 12-Core Processor
-46. Nacholmo (github.com/Nacholmo): 300K: all 803 modules in 0.9 h, AMD Ryzen 5 3600 6-Core Processor
-47. mazne (github.com/mazne): 300K: all 803 modules in 0.5 h, Apple M4 Max
-48. wool-worm (github.com/wool-worm): 300K: all 803 modules in 2.7 h, Intel(R) Core(TM) i9-10885H CPU @ 2.40GHz
-49. IbnouT (github.com/IbnouT): 300K: all 803 modules in 0.3 h, AMD Ryzen 9 9950X3D2 16-Core Processor
-50. Akelodaima (github.com/Akelodaima): 300K: all 803 modules in 1.4 h, Intel(R) Core(TM) Ultra 7 258V
-51. DenysPiven (github.com/DenysPiven): 300K: all 803 modules in 0.6 h, Apple M4 Pro
+34. VoX (github.com/VoX): 300K: all 803 modules in 0.5 h, AMD Ryzen 7 7800X3D 8-Core Processor
+35. signal-11: 300K: all 803 modules in 0.2 h, AMD Ryzen 9 9950X3D 16-Core Processor
+36. jk563 (github.com/jk563): 300K: all 803 modules in 0.8 h, AMD Ryzen 5 5600X 6-Core Processor
+37. jimjones: 300K: all 803 modules in 0.6 h, Apple M2 Pro
+38. tgragnato (github.com/tgragnato): 300K: all 803 modules in 1.0 h, Intel(R) Celeron(R) J6413 @ 1.80GHz
+39. ptescher (github.com/ptescher): 300K: all 803 modules in 6.0 h, Apple M4
+40. janfrode (github.com/janfrode): 300K: all 803 modules in 1.2 h, Apple M5 Max
+41. RealMonk (github.com/RealMonk): 300K: all 803 modules in 0.3 h, AMD Ryzen 9 9950X3D 16-Core Processor
+42. gero-stack (github.com/gero-stack): 300K: all 803 modules in 0.9 h, AMD Ryzen 7 7800X3D 8-Core Processor
+43. ksdme (github.com/ksdme): 300K: all 803 modules in 12.0 h, Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz
+44. Connell McGinley: 300K: all 803 modules in 4.8 h, Apple M2 Pro
+45. ic: 300K: all 803 modules in 5.3 h, Apple M4 Max
+46. Xuarig (github.com/Xuarig): 300K: all 803 modules in 0.4 h, AMD Ryzen 9 9900X 12-Core Processor
+47. Nacholmo (github.com/Nacholmo): 300K: all 803 modules in 0.9 h, AMD Ryzen 5 3600 6-Core Processor
+48. mazne (github.com/mazne): 300K: all 803 modules in 0.5 h, Apple M4 Max
+49. wool-worm (github.com/wool-worm): 300K: all 803 modules in 2.7 h, Intel(R) Core(TM) i9-10885H CPU @ 2.40GHz
+50. IbnouT (github.com/IbnouT): 300K: all 803 modules in 0.3 h, AMD Ryzen 9 9950X3D2 16-Core Processor
+51. Akelodaima (github.com/Akelodaima): 300K: all 803 modules in 1.4 h, Intel(R) Core(TM) Ultra 7 258V
 52. FlorianPicca (github.com/FlorianPicca): 300K: all 803 modules in 0.4 h, 13th Gen Intel(R) Core(TM) i9-13900HX
 53. kazwoot: 300K: all 803 modules in 3.7 h, Apple M4 Max
 54. karimbacchus (github.com/karimbacchus): 300K: all 803 modules in 0.6 h, Apple M5 Pro
@@ -101,13 +101,12 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 
 ### Building now
 
-- DenysPiven (github.com/DenysPiven): 175,186 of 175,187 17M modules (100.0%), Apple M4 Pro
 - Francois Beaune: 162,410 of 175,187 17M modules (92.7%), AMD Ryzen Threadripper 3970X 32-Core Processor
 - alvarezjuan (github.com/alvarezjuan): 153,100 of 175,187 17M modules (87.4%), 13th Gen Intel(R) Core(TM) i9-13900H
-- tgragnato (github.com/tgragnato): 138,036 of 175,187 17M modules (78.8%), Intel(R) Celeron(R) J6413 @ 1.80GHz
+- tgragnato (github.com/tgragnato): 138,155 of 175,187 17M modules (78.9%), Intel(R) Celeron(R) J6413 @ 1.80GHz
 - bha: 614 of 803 300K modules (76.5%), 11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz
 - NONEBBK (github.com/NONEBBK): 395 of 803 300K modules (49.2%), Intel(R) Core(TM) Ultra 9 285H
-- jimjones: 56,113 of 175,187 17M modules (32.0%), Apple M2 Pro
+- jimjones: 56,129 of 175,187 17M modules (32.0%), Apple M2 Pro
 - Warren Jennings: 54,272 of 175,187 17M modules (31.0%), Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 - Scottl4-lab (github.com/Scottl4-lab): 152 of 803 300K modules (18.9%), Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz
 - brothberg (github.com/brothberg): 116 of 803 300K modules (14.4%), Apple M1
@@ -211,7 +210,7 @@ Signatures so far: 69, in the order they first finished.
 - IbnouT (first finished 2026-11-27, added from their build record): 300K BUILT
 - rcland12 (signed 2026-11-27): 17M BUILT, 300K BUILT, EXPORT REPRODUCED, 300K EXPORT REPRODUCED
 - Akelodaima (first finished 2026-11-27, added from their build record): 300K BUILT
-- DenysPiven (signed 2026-11-28): 300K BUILT, 300K EXPORT REPRODUCED
+- DenysPiven (signed 2026-11-28): 17M BUILT, 300K BUILT, 300K EXPORT REPRODUCED
 - masoud-al (signed 2026-11-30): 17M BUILT, 300K BUILT, EXPORT REPRODUCED
 - Ayake (signed 2026-11-28): 17M BUILT, 300K BUILT, EXPORT REPRODUCED, RE-CHECKED: con-leche
 - FlorianPicca (first finished 2026-11-27, added from their build record): 300K BUILT
