@@ -8,7 +8,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Code and instructions: https://github.com/riemann-at-home/riemann-at-home
 - Discuss on Hacker News: https://news.ycombinator.com/item?id=50594006
 - Raw data: https://riemann-at-home.github.io/riemann-at-home/data.json (format: CONTRACT.md in the repository)
-- Updated: 2026-12-01T04:01:20Z
+- Updated: 2026-12-01T04:15:59Z
 
 ## Totals
 
@@ -101,16 +101,16 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 
 ### Building now
 
-- DenysPiven (github.com/DenysPiven): 172,716 of 175,187 17M modules (98.6%), Apple M4 Pro
-- 6DammK9 (github.com/6DammK9): 159,767 of 175,187 17M modules (91.2%), Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz
-- alvarezjuan (github.com/alvarezjuan): 152,961 of 175,187 17M modules (87.3%), 13th Gen Intel(R) Core(TM) i9-13900H
-- Francois Beaune: 140,432 of 175,187 17M modules (80.2%), AMD Ryzen Threadripper 3970X 32-Core Processor
+- DenysPiven (github.com/DenysPiven): 172,860 of 175,187 17M modules (98.7%), Apple M4 Pro
+- 6DammK9 (github.com/6DammK9): 161,284 of 175,187 17M modules (92.1%), Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz
+- alvarezjuan (github.com/alvarezjuan): 152,968 of 175,187 17M modules (87.3%), 13th Gen Intel(R) Core(TM) i9-13900H
+- Francois Beaune: 142,085 of 175,187 17M modules (81.1%), AMD Ryzen Threadripper 3970X 32-Core Processor
 - bha: 614 of 803 300K modules (76.5%), 11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz
-- tgragnato (github.com/tgragnato): 133,702 of 175,187 17M modules (76.3%), Intel(R) Celeron(R) J6413 @ 1.80GHz
+- tgragnato (github.com/tgragnato): 133,842 of 175,187 17M modules (76.4%), Intel(R) Celeron(R) J6413 @ 1.80GHz
 - NONEBBK (github.com/NONEBBK): 395 of 803 300K modules (49.2%), Intel(R) Core(TM) Ultra 9 285H
-- jimjones: 55,604 of 175,187 17M modules (31.7%), Apple M2 Pro
+- jimjones: 55,617 of 175,187 17M modules (31.7%), Apple M2 Pro
 - Warren Jennings: 54,272 of 175,187 17M modules (31.0%), Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
-- Scottl4-lab (github.com/Scottl4-lab): 141 of 803 300K modules (17.6%), Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz
+- Scottl4-lab (github.com/Scottl4-lab): 142 of 803 300K modules (17.7%), Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz
 - brothberg (github.com/brothberg): 116 of 803 300K modules (14.4%), Apple M1
 - framiere (github.com/framiere): 21,921 of 175,187 17M modules (12.5%), Apple M4 Pro
 - beammeupscottyyy: 18,636 of 175,187 17M modules (10.6%), Apple M3 Pro
