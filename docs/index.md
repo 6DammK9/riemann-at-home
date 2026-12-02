@@ -8,7 +8,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Code and instructions: https://github.com/riemann-at-home/riemann-at-home
 - Discuss on Hacker News: https://news.ycombinator.com/item?id=50594006
 - Raw data: https://riemann-at-home.github.io/riemann-at-home/data.json (format: CONTRACT.md in the repository)
-- Updated: 2026-12-02T08:21:06Z
+- Updated: 2026-12-02T08:35:55Z
 
 ## Totals
 
@@ -102,14 +102,14 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 
 ### Building now
 
-- alvarezjuan (github.com/alvarezjuan): 155,023 of 175,187 17M modules (88.5%), 13th Gen Intel(R) Core(TM) i9-13900H
-- tgragnato (github.com/tgragnato): 147,411 of 175,187 17M modules (84.1%), Intel(R) Celeron(R) J6413 @ 1.80GHz
+- alvarezjuan (github.com/alvarezjuan): 155,028 of 175,187 17M modules (88.5%), 13th Gen Intel(R) Core(TM) i9-13900H
+- tgragnato (github.com/tgragnato): 147,504 of 175,187 17M modules (84.2%), Intel(R) Celeron(R) J6413 @ 1.80GHz
 - bha: 614 of 803 300K modules (76.5%), 11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz
-- jimjones: 64,121 of 175,187 17M modules (36.6%), Apple M2 Pro
+- jimjones: 64,138 of 175,187 17M modules (36.6%), Apple M2 Pro
 - Warren Jennings: 54,272 of 175,187 17M modules (31.0%), Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
-- Scottl4-lab (github.com/Scottl4-lab): 203 of 803 300K modules (25.3%), Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz
+- Scottl4-lab (github.com/Scottl4-lab): 206 of 803 300K modules (25.7%), Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz
 - brothberg (github.com/brothberg): 116 of 803 300K modules (14.4%), Apple M1
-- beammeupscottyyy: 22,181 of 175,187 17M modules (12.7%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
+- beammeupscottyyy: 22,282 of 175,187 17M modules (12.7%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
 - framiere (github.com/framiere): 21,921 of 175,187 17M modules (12.5%), Apple M4 Pro
 - Carl Aza: 97 of 803 300K modules (12.1%), Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz
 - Gurisatti (github.com/Gurisatti): 19,045 of 175,187 17M modules (10.9%), Intel(R) Core(TM) Ultra 7 258V
